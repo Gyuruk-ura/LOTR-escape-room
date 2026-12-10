@@ -298,6 +298,23 @@ h1,h2,h3{font-family:"Cinzel","Noto Serif",Georgia,serif;font-weight:600;letter-
 /* Zsákos-domb háttere: a napfényes hobbitotthon */
 .loc-party::before{background-image:url(kepek/megye.jpg);background-position:50% 40%;opacity:.13}
 .scene-final img,.scene-moria img{filter:none}
+/* nyitólap, ha a böngésző nem enged hangot koppintás nélkül */
+#gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:#29231Fcc;backdrop-filter:blur(3px);cursor:pointer;animation:gfade .5s ease-out}
+@keyframes gfade{from{opacity:0}}
+#gate .gcard{max-width:360px;width:100%;text-align:center;padding:26px 22px 18px;background:var(--pg) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27260%27 height=%27260%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.85%27 numOctaves=%272%27 seed=%274%27/%3E%3CfeColorMatrix values=%270 0 0 0 .40 0 0 0 0 .30 0 0 0 0 .18 0 0 0 .35 -.1%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url%28%23n%29%27/%3E%3C/svg%3E");background-size:260px;border:1.5px solid var(--gold);border-radius:8px;box-shadow:0 0 0 6px #65432D,0 20px 60px #000a}
+#gate img{display:block;margin:0 auto 8px;border-radius:20px}
+#gate h2{font-size:30px;margin:4px 0}
+#gate p{margin:4px 0 14px;color:var(--mute);font-style:italic}
+#gate .small{font-style:normal;margin:14px 0 0}
+/* bevezető történet */
+.story{margin:0 0 6px}
+.story summary{list-style:none;cursor:pointer;text-align:center;margin-bottom:12px}
+.story summary::-webkit-details-marker{display:none}
+.story summary h2{font-size:clamp(24px,4.6vw,32px);font-weight:700}
+.story summary h2::after{content:'';display:block;width:210px;height:14px;margin:8px auto 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 14'%3E%3Cpath d='M0 7H82M128 7H210' stroke='%23B88A42' stroke-width='1.2'/%3E%3Cpath d='M105 1l6 6-6 6-6-6z' fill='%23914C36'/%3E%3Ccircle cx='90' cy='7' r='2' fill='%23B88A42'/%3E%3Ccircle cx='120' cy='7' r='2' fill='%23B88A42'/%3E%3C/svg%3E") center/contain no-repeat}
+.story summary .small{text-decoration:underline;text-underline-offset:3px}
+.story:not([open]) summary{margin-bottom:4px}
+.story .fin{font-style:italic;text-align:center;color:var(--red);font-weight:600}
 
 </style>
 
@@ -333,10 +350,10 @@ function auFade(a,to,ms,done){clearInterval(a._f);const from=a.volume,t0=perform
 function genGain(v){if(!MU.ac||!MU.master)return;const t=MU.ac.currentTime;MU.master.gain.cancelScheduledValues(t);MU.master.gain.setValueAtTime(MU.master.gain.value,t);MU.master.gain.linearRampToValueAtTime(v,t+1.2)}
 function syncTrack(){
   const src=MU.on?TR[AU.key]||null:null;
-  if(src&&AU.src===src&&AU.el){if(AU.el.paused)AU.el.play().catch(()=>{});genGain(0);return}
+  if(src&&AU.src===src&&AU.el){if(AU.el.paused)AU.el.play().then(()=>auFade(AU.el,AU.vol,1500)).catch(()=>{});genGain(0);return}
   if(AU.el){const old=AU.el;auFade(old,0,900,()=>{old.pause()});AU.el=null;AU.src=null}
   if(src){const a=new Audio(src);a.loop=true;a.preload='auto';a.volume=0;AU.el=a;AU.src=src;
-    a.play().then(()=>auFade(a,AU.vol,1500)).catch(()=>{});genGain(0)}
+    a.play().then(()=>{AU.ok=1;auFade(a,AU.vol,1500)}).catch(()=>{if(!AU.ok)gate()});genGain(0)}
   else if(MU.on)genGain(.55);
 }
 document.addEventListener('visibilitychange',()=>{if(!AU.el)return;if(document.hidden)AU.el.pause();else if(MU.on)AU.el.play().catch(()=>{})});
@@ -384,7 +401,14 @@ function schedBar(t){
 function tickMusic(){if(!MU.on)return;const ac=MU.ac;while(MU.t<ac.currentTime+.6){const M=MOODS[MU.mood];
   if(MU.beat%4===0){if(MU.want!==MU.mood){MU.mood=MU.want;MU.motif=null;MU.beat=0}schedBar(MU.t)}
   MU.t+=60/MOODS[MU.mood].bpm;MU.beat++}}
-function setMood(k){AU.key=k;syncTrack();const m=MOODOF[k]||'journey';if(m===MU.want)return;MU.want=m}
+const NAR={el:null,want:0};
+function duck(on){AU.vol=on?.16:.8;if(AU.el)auFade(AU.el,AU.vol,900)}
+function narBtn(){const b=document.getElementById('narb');if(b){const p=NAR.el&&!NAR.el.paused;b.textContent=p?'■ Felolvasás leállítása':'▶ Felolvasás';b.setAttribute('aria-pressed',!!p)}}
+function narrate(){if(!NAR.el){NAR.el=new Audio('zene/narracio.mp3');NAR.el.preload='auto';NAR.el.onended=()=>{NAR.want=0;duck(false);narBtn()}}
+  NAR.el.currentTime=0;return NAR.el.play().then(()=>{NAR.want=0;duck(true);narBtn()})}
+function narStop(){NAR.want=0;if(NAR.el&&!NAR.el.paused){NAR.el.pause();duck(false)}narBtn()}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#narb')){e.preventDefault();(NAR.el&&!NAR.el.paused)?narStop():narrate().catch(()=>{})}});
+function setMood(k){if(k!=='home'&&typeof NAR!=='undefined')narStop();AU.key=k;syncTrack();const m=MOODOF[k]||'journey';if(m===MU.want)return;MU.want=m}
 function musicStart(){try{if(!MU.ac)musicInit();if(MU.ac.state==='suspended')MU.ac.resume();MU.on=true;MU.mood=MU.want;MU.beat=0;MU.t=MU.ac.currentTime+.1;
   MU.master.gain.cancelScheduledValues(MU.ac.currentTime);MU.master.gain.linearRampToValueAtTime(.55,MU.ac.currentTime+2);clearInterval(MU.timer);MU.timer=setInterval(tickMusic,80);tickMusic()}catch(e){MU.on=false}}
 function musicStop(){MU.on=false;clearInterval(MU.timer);if(MU.ac)MU.master.gain.linearRampToValueAtTime(0,MU.ac.currentTime+.8)}
@@ -482,7 +506,7 @@ function home(){
   S.cur=null;save();setMood('home');bar();
   const fin=nDone()===8;
   $('#stage').innerHTML=`<div class="wrap page">
-  <div class="intro"><p class="drop">Frodó a Vörös Könyvbe jegyezte fel a Szövetség útját, de a lapok összekeveredtek. Nyolc történetből hiányzik egy-egy betű, és Amon Hen csúcsán, ahol a Szem keresi, Frodónak épp ezekre a betűkre lesz szüksége. Járjátok be a térkép helyszíneit, bármilyen sorrendben: minden megoldott helyszín vörös pecsétet és egy betűt ad.</p>
+  <div class="intro"><details class="story" ${S.start?'':'open'}><summary><h2>A Vörös Könyv elveszett titka</h2><span class="small">${S.start?'A történet újraolvasása':''}</span></summary><p style="text-align:center;margin:-4px 0 14px"><button class="btn ghost" id="narb" aria-pressed="false">▶ Felolvasás</button></p><p class="drop">Középfölde fölött egyre sötétebb árnyék terül el. Mordor földjén a Sötét Úr ismét erőre kapott, és mindent látó Szeme fáradhatatlanul kutat az Egy Gyűrű után.</p><p>A Megye békés dombjai között azonban kezdetét vette egy utazás, amely örökre megváltoztathatja Középfölde sorsát. Egy fiatal hobbit, Zsákos Frodó vállalta a küldetést, hogy elvigye a Gyűrűt messze otthonától, dacolva mindazokkal a veszélyekkel, amelyek az út során leselkednek rá.</p><p>Frodó a Vörös Könyv lapjain örökítette meg a Gyűrű Szövetségének kalandjait: a Megye meghitt otthonait, Bree titokzatos fogadóját, Széltető ősi romjait, Mória sötét mélységeit és a tündék varázslatos birodalmát.</p><p>Ám valami történt. A könyv lapjai összekeveredtek, és nyolc történetből eltűnt egy-egy betű. Ezek a betűk együtt egy titkos szót rejtenek, amelyre Frodónak nagyobb szüksége lesz, mint azt bárki sejtené.</p><p>Amon Hen ősi csúcsán ugyanis a Sötét Úr Szeme már őt keresi. Az idő fogy, az árnyék közeledik, és Frodó sorsa most a ti kezetekben van.</p><p>A küldetésetek, hogy bejárjátok Középfölde nyolc helyszínét, megfejtsétek az ott rejtőző rejtvényeket, és visszaszerezzétek a Vörös Könyv elveszett betűit. A helyszíneket tetszőleges sorrendben fedezhetitek fel. Minden sikeresen teljesített próba után egy vörös pecsét és egy elveszett betű lesz a jutalmatok.</p><p>Ha mind a nyolc betűt összegyűjtöttétek, megnyílik előttetek az út Amon Hen csúcsára, ahol az utolsó próbatétel vár rátok.</p><p>Vajon sikerül megfejtenetek a Vörös Könyv titkát, mielőtt a Szem megtalálja Frodót?</p><p class="fin">Középfölde sorsa a kezetekben van. A kaland most kezdődik…</p></details>
   <p class="small">${S.start?'':'Az idő az első helyszín megnyitásakor indul. '}Minden helyszínen két fejtörő vár rátok, a betű a második után jár. Minden tipp 5 perc büntetés, minden hibás válasz 1 perc. Nagyjából másfél-két óra. A feladatok felnőtteknek szólnak: logika, következtetés, egy kis nyelvészet. A könyv ismerete segít, de mindegyik megoldható a lapon lévő nyomokból.</p></div>
   <div class="mapbox painted">${mapPainted()}</div>
   <p class="legend">${fin?'Mind a nyolc betű megvan. Fel Amon Henre!':`Koppintsatok egy pecsétre. Amon Hen akkor nyílik meg, ha mind a nyolc betű megvan (${nDone()}/8).`}</p>
@@ -891,6 +915,12 @@ function win(k,text){
 
 /* ---------- indítás ---------- */
 if(S.end)end();else if(S.cur&&L[S.cur]&&!(S.cur!=='final'&&S.done[S.cur]))page(S.cur);else home();
+function gate(){if(document.getElementById('gate'))return;const g=document.createElement('div');g.id='gate';g.setAttribute('role','dialog');g.setAttribute('aria-label','Kezdés');
+  g.innerHTML=`<div class="gcard"><img src="ikon/ikon-192.png" alt="" width="96" height="96"><h2>A Vörös Könyv</h2><p>Zsákos-dombtól Amon Henig</p><button class="btn red" id="gbtn">♪ Indulhat a kaland</button><p class="small">A felolvasás és a zene a koppintással indul. A zenét a felső sávban bármikor kikapcsolhatjátok.</p></div>`;
+  document.body.appendChild(g);const go=()=>{AU.ok=1;g.remove();try{if(MU.ac&&MU.ac.state==='suspended')MU.ac.resume()}catch(e){}syncTrack();if(NAR.want)narrate().catch(()=>{})};g.addEventListener('click',go);setTimeout(()=>{const b=document.getElementById('gbtn');b&&b.focus()},50)}
+if(!S.start&&!S.end){NAR.want=1;narrate().catch(()=>gate())}
+if(MU.pref!==false&&!MU.on){MU.on=true;try{const b=$('#mus');if(b){b.setAttribute('aria-pressed',true);b.textContent='♪ Zene: be'}}catch(e){}syncTrack()}
+
 }
 </script>
 </body>
