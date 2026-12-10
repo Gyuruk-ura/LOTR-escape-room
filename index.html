@@ -404,10 +404,10 @@ function tickMusic(){if(!MU.on)return;const ac=MU.ac;while(MU.t<ac.currentTime+.
 const NAR={el:null,want:0};
 function duck(on){AU.vol=on?.16:.8;if(AU.el)auFade(AU.el,AU.vol,900)}
 function narBtn(){const b=document.getElementById('narb');if(b){const p=NAR.el&&!NAR.el.paused;b.textContent=p?'■ Felolvasás leállítása':'▶ Felolvasás';b.setAttribute('aria-pressed',!!p)}}
-function narrate(){if(!NAR.el){NAR.el=new Audio('zene/narracio.mp3');NAR.el.preload='auto';NAR.el.onended=()=>{NAR.want=0;duck(false);narBtn()}}
+function narrate(){if(!NAR.el){NAR.el=new Audio('zene/narracio.mp3');NAR.el.preload='auto';NAR.el.onended=()=>{NAR.want=0;duck(false);narBtn()};NAR.el.onerror=()=>{const b=document.getElementById('narb');if(b)b.textContent='⚠ A felolvasás hangfájlja nem tölthető be'}}
   NAR.el.currentTime=0;return NAR.el.play().then(()=>{NAR.want=0;duck(true);narBtn()})}
 function narStop(){NAR.want=0;if(NAR.el&&!NAR.el.paused){NAR.el.pause();duck(false)}narBtn()}
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#narb')){e.preventDefault();(NAR.el&&!NAR.el.paused)?narStop():narrate().catch(()=>{})}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#narb')){e.preventDefault();(NAR.el&&!NAR.el.paused)?narStop():narrate().catch(err=>{const b=document.getElementById('narb');if(b)b.textContent='⚠ A böngésző nem engedte lejátszani ('+(err&&err.name||'hiba')+')'})}});
 function setMood(k){if(k!=='home'&&typeof NAR!=='undefined')narStop();AU.key=k;syncTrack();const m=MOODOF[k]||'journey';if(m===MU.want)return;MU.want=m}
 function musicStart(){try{if(!MU.ac)musicInit();if(MU.ac.state==='suspended')MU.ac.resume();MU.on=true;MU.mood=MU.want;MU.beat=0;MU.t=MU.ac.currentTime+.1;
   MU.master.gain.cancelScheduledValues(MU.ac.currentTime);MU.master.gain.linearRampToValueAtTime(.55,MU.ac.currentTime+2);clearInterval(MU.timer);MU.timer=setInterval(tickMusic,80);tickMusic()}catch(e){MU.on=false}}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <radialGradient id="pg" cx="45%" cy="38%" r="75%"><stop offset="0" stop-color="#F7EBD2"/><stop offset=".7" stop-color="#E6CFA2"/><stop offset="1" stop-color="#C9A874"/></radialGradient>
+  <linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0583D"/><stop offset=".55" stop-color="#914C36"/><stop offset="1" stop-color="#6A2F20"/></linearGradient>
+  <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D58A"/><stop offset=".5" stop-color="#B88A42"/><stop offset="1" stop-color="#8A6328"/></linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EAA04C" stop-opacity=".55"/><stop offset="1" stop-color="#EAA04C" stop-opacity="0"/></radialGradient>
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+  <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="6"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .55 -.18"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ </defs>
+ <rect width="512" height="512" rx="104" fill="#65432D"/>
+ <rect x="18" y="18" width="476" height="476" rx="90" fill="url(#pg)"/>
+ <rect x="18" y="18" width="476" height="476" rx="90" fill="#000" filter="url(#gr)" opacity=".6"/>
+ <rect x="18" y="18" width="476" height="476" rx="90" fill="none" stroke="#B88A42" stroke-width="5"/>
+ <g filter="url(#wob)">
+  <path d="M146 104 H366 Q384 104 384 122 V404 Q384 420 366 420 H146 Z" fill="#2E1E14" opacity=".35" transform="translate(10 12)"/>
+  <path d="M132 96 H364 Q384 96 384 116 V396 Q384 416 364 416 H132 Z" fill="url(#cv)" stroke="#29231F" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M132 96 V416" stroke="#29231F" stroke-width="6"/>
+  <path d="M150 96 V416" stroke="#5a2618" stroke-width="10" opacity=".55"/>
+  <rect x="176" y="128" width="180" height="256" rx="10" fill="none" stroke="url(#au)" stroke-width="6"/>
+  <rect x="190" y="142" width="152" height="228" rx="6" fill="none" stroke="url(#au)" stroke-width="2.5"/>
+  <path d="M266 142 l7 11 -7 11 -7 -11z M266 370 l7 -11 -7 -11 -7 11z" fill="#D9B060"/>
+ </g>
+ <circle cx="266" cy="256" r="88" fill="url(#glow)"/>
+ <g filter="url(#wob)">
+  <ellipse cx="266" cy="258" rx="58" ry="58" fill="none" stroke="#5c3b12" stroke-width="26"/>
+  <ellipse cx="266" cy="256" rx="58" ry="58" fill="none" stroke="url(#au)" stroke-width="20"/>
+  <path d="M222 226 Q240 204 270 202" fill="none" stroke="#FFF3C8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+ </g>
+</svg>
