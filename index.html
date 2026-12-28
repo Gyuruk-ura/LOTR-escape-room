@@ -315,6 +315,113 @@ h1,h2,h3{font-family:"Cinzel","Noto Serif",Georgia,serif;font-weight:600;letter-
 .story summary .small{text-decoration:underline;text-underline-offset:3px}
 .story:not([open]) summary{margin-bottom:4px}
 .story .fin{font-style:italic;text-align:center;color:var(--red);font-weight:600}
+/* tündeírás-táblázat */
+.tgw{overflow-x:auto;margin:10px 0}
+.tgt{border-collapse:collapse;width:100%;min-width:430px;background:var(--pg2);font-size:14px}
+.tgt th,.tgt td{border:1px solid #B88A4277;padding:6px;text-align:center;vertical-align:middle}
+.tgt thead th{font:600 13.5px "Cinzel",serif;color:var(--wal)}
+.tgt th small{display:block;font:italic 400 12.5px/1.3 "Noto Serif",Georgia,serif;color:var(--mute);margin-top:2px}
+.tgt tbody th{text-align:left;font-weight:600;width:38%}
+.tgt td .tgl{width:24px;height:48px;display:block;margin:0 auto}
+.tgt td b{display:block;font:700 16px "Cinzel",serif}
+.tgt td b.q{color:var(--red)}
+.tgt td.tge{color:var(--mute)}
+.flat{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;margin:12px auto 0;padding:10px;background:#F7EBD2;border-radius:4px;max-width:520px}
+.flat .tgl{width:30px;height:60px}
+.flat .fs{width:22px;height:44px}
+.note .tgl{width:17px;height:34px;display:inline-block;vertical-align:middle;margin:0 1px}
+/* ===== új fejtörők ===== */
+.huntw{overflow-x:auto;margin:10px -4px;border:1px solid #B88A4288;border-radius:4px;-webkit-overflow-scrolling:touch}
+.hunt{position:relative;min-width:760px;line-height:0;cursor:crosshair}
+.hunt img{width:100%;height:auto;display:block;user-select:none}
+.hobj{position:absolute;width:3.8%;aspect-ratio:36/26;transform:translate(-50%,-50%);background:none;border:0;padding:0;cursor:crosshair;opacity:.76;mix-blend-mode:multiply;filter:sepia(.3);-webkit-tap-highlight-color:transparent;outline:none}
+.hobj:focus-visible{outline:none}
+.hobj svg{width:100%;height:100%;display:block}
+.hobj.found{opacity:1;mix-blend-mode:normal;filter:none;outline:2px solid #c9a24a;outline-offset:3px;border-radius:50%;background:#fff6dccc;animation:pop .4s}
+@keyframes pop{50%{transform:translate(-50%,-50%) scale(1.4)}}
+.hlist{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:15px}.hlist .ok{color:#4a6a30;font-weight:600}
+.sky{background:radial-gradient(ellipse at 50% 120%,#3a2a40 0,#151a2c 60%,#0b0e18 100%);border-radius:6px;padding:14px 8px 16px;margin:12px 0;box-shadow:inset 0 0 30px #000}
+.rounds{display:flex;gap:8px;justify-content:center;margin-bottom:10px}.rounds i{width:12px;height:12px;border-radius:50%;border:1.5px solid #c9a24a}.rounds i.cur{background:#c9a24a55}.rounds i.ok{background:#c9a24a}
+.rockets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.rkt{background:#ffffff0d;border:1px solid #ffffff22;border-radius:8px;padding:6px 2px;color:#e8dcc0;cursor:pointer;transition:transform .1s,background .15s}
+.rkt svg{width:100%;max-width:64px;display:block;margin:0 auto;opacity:.45;transition:opacity .15s,transform .15s}
+.rkt b{display:block;font:600 11.5px/1.2 "Noto Serif",Georgia,serif;margin-top:4px}
+.rkt.lit{background:color-mix(in srgb,var(--c) 30%,transparent);box-shadow:0 0 24px var(--c)}.rkt.lit svg{opacity:1;transform:scale(1.25)}
+.jig{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:420px;margin:12px auto;background:#5a3a1e;padding:3px;border-radius:3px}
+.jp{padding:0;border:0;background:#f1e3c0;aspect-ratio:1;cursor:pointer;overflow:hidden;line-height:0;outline:none}
+.jp svg{width:100%;height:100%;display:block;transition:transform .2s}
+.jp.sel{box-shadow:inset 0 0 0 3px #9b2a1a;filter:brightness(1.05)}
+.jig.whole{gap:0;background:#f1e3c0}.jig.whole .jp{cursor:default}
+.riddle{margin:10px 0}.riddle .rq{font-style:italic;line-height:1.55}.riddle .rq b{display:block;font:600 14px "Cinzel",serif;font-style:normal;color:var(--wal);margin-bottom:4px}
+.rin{width:100%;box-sizing:border-box;font:16px "Noto Serif",Georgia,serif;padding:9px 11px;border:1px solid #B88A42;border-radius:4px;background:#fffaf0;margin-top:6px}
+.rin.ok{border-color:#4a6a30;background:#eef3e2}.rin.no{border-color:#9b2a1a;background:#f8e6e0}
+.anvil{display:grid;grid-template-columns:repeat(6,1fr);gap:0;max-width:520px;margin:16px auto;padding:14px 6px;background:linear-gradient(#3a3430,#24201c);border-radius:6px;box-shadow:inset 0 0 18px #000}
+.shard{background:none;border:0;padding:0;aspect-ratio:1;cursor:pointer}.shard svg{width:100%;height:100%;display:block;transition:transform .25s}
+.anvil.whole{box-shadow:inset 0 0 18px #000,0 0 30px #6ab0ff}.anvil.whole svg{filter:drop-shadow(0 0 6px #9fd0ff)}
+.dark{position:relative;line-height:0;border-radius:4px;overflow:hidden;touch-action:none;cursor:none;margin:10px 0}
+.dark img{width:100%;display:block;user-select:none;filter:saturate(.8)}
+.mk{position:absolute;width:5.5%;transform:translate(-50%,-50%);opacity:.8}
+.torch{--x:50%;--y:50%;position:absolute;inset:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 42px,rgba(6,4,2,.9) 78px,#050302 110px);pointer-events:none}
+.score{background:#eef0dc;border:1px solid #B88A4288;border-radius:4px;padding:6px;margin:10px 0}.score svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.harp{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:210px;margin:12px auto;max-width:420px;padding:10px 14px 0;background:linear-gradient(180deg,transparent,#c9a24a22);border-bottom:6px solid #8a6a2a;border-radius:0 0 6px 6px}
+.hstr{flex:1;height:var(--h);background:none;border:0;padding:0;cursor:pointer;position:relative}
+.hstr i{position:absolute;left:50%;top:0;bottom:0;width:2.5px;background:linear-gradient(#f4e2a0,#b8862c);transform:translateX(-50%);border-radius:2px}
+.hstr.vib i{animation:vib .5s}@keyframes vib{20%{transform:translateX(calc(-50% + 3px))}40%{transform:translateX(calc(-50% - 3px))}60%{transform:translateX(calc(-50% + 2px))}80%{transform:translateX(calc(-50% - 1px))}}
+.rmap{background:#f1e3c0;border:1px solid #B88A42;border-radius:4px;padding:6px;margin:10px auto;max-width:420px}.rmap svg{width:100%;display:block}
+.rseg{cursor:pointer}.rseg .rhit2{stroke:transparent;stroke-width:22;fill:none;pointer-events:stroke}
+.rseg .rline{stroke:#6a5a3a;stroke-width:2.2;fill:none;stroke-dasharray:3 4}
+.rseg text{font:600 11px "Noto Serif",Georgia,serif;fill:#3a2a18}
+.rseg.on .rline{stroke:#9b2a1a;stroke-width:4;stroke-dasharray:none}.rseg.on text{fill:#9b2a1a}
+.riverw{max-width:300px;margin:12px auto;position:relative}.riverw canvas{width:100%;display:block;border-radius:6px;touch-action:none;box-shadow:0 2px 12px #0006}
+.rbar{height:6px;background:#0002;border-radius:3px;margin-top:6px;overflow:hidden}.rbar i{display:block;height:100%;width:0;background:#9b2a1a}
+.tgkey{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))!important;gap:6px}
+.tgkey div{display:flex;flex-direction:column;align-items:center;background:#fffaf0;border:1px solid #B88A4266;border-radius:4px;padding:4px 0}
+.tgkey .tgl{width:24px;height:48px}.tgkey b{font:700 16px "Cinzel",serif;color:var(--red)}
+.rin{color:#29231F!important;-webkit-text-fill-color:#29231F}
+.anvil{background:radial-gradient(ellipse at 50% 110%,#7a2a0a55,transparent 60%),linear-gradient(#3a3430,#1c1916);padding:18px 8px;gap:2px}
+.shard svg{filter:drop-shadow(0 2px 2px #000a)}
+.fc .fout{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end}
+.fc .fout svg{position:absolute;inset:0;width:100%;height:100%}
+.fc .fout span{position:relative;align-self:center;margin-bottom:10px;padding:3px 10px;border-radius:12px;background:#0009;color:#f0e2c0;font:italic 13px "Noto Serif",Georgia,serif}
+.fc.out .fout{opacity:1}
+.fc.out img{filter:saturate(.5) brightness(.42) blur(2px)!important}
+.mag{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px auto 0;max-width:420px;min-height:96px;padding:8px 14px;border:1px solid #c9963a66;border-radius:8px;background:radial-gradient(circle at 30% 50%,#3a1a0a,#120a06);color:#e8dcc0;font:14px "Noto Serif",Georgia,serif}
+.mag .tgl{width:40px;height:80px;filter:drop-shadow(0 0 6px #ff6a1a);flex:none}
+.mag{flex-wrap:wrap}.mag .mlab{flex:0 0 100%;text-align:center;font:600 11px "Cinzel",serif;letter-spacing:.06em;color:#c9a24a}
+.mag .mnum{font-style:italic}
+.tgkey .tgl{width:30px;height:60px}
+
+/* ---------- felnőtt változat ---------- */
+.tgsam .tgrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin:10px 0 4px}
+.tgsam .tgword{display:inline-flex;gap:2px;padding:4px 6px;border-bottom:1px solid #b88a42}
+.tgsam .tgword svg{height:40px;width:auto}
+.tgsam .tgsep{color:#8a6a3a;font-size:20px}
+.tgsam .tglat{text-align:center;font:600 18px/1.4 'Cinzel',serif;letter-spacing:.14em;margin:6px 0 0;color:#5a3a1e}
+.notesov{position:fixed;inset:0;z-index:60;background:rgba(20,12,6,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.notesbox{background:#f1e3c0;color:#29231F;max-width:640px;width:100%;border:2px solid #8a6a3a;border-radius:10px;padding:18px 18px 10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.notesbox h2{margin:0 0 8px;text-align:center}.notesbox h3{font:600 16px/1.3 'Cinzel',serif;color:#7a2a18;margin:16px 0 6px;border-top:1px solid #c8a868;padding-top:10px}
+.notesbox .nl{margin:4px 0;padding-left:20px}.notesbox .nl li{margin:2px 0}
+.back #notesb{margin-left:auto}
+ol.hor{margin:8px 0 0;padding-left:22px}ol.hor li{margin:4px 0;font-style:italic}ol.hor li.ok{font-style:normal;opacity:.8}ol.hor li b{color:#3c6a2a;font-style:normal}
+.dark .ledge{position:absolute;left:4%;right:4%;top:58%;height:8px;background:linear-gradient(#6a5a40,#2a2016);border-radius:2px;opacity:.9}
+.dark .mk{width:6.5%}
+.hstr .hnum{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:600 12px/1 'Cinzel',serif;color:#5a3a1e}
+.harp{padding-bottom:22px}
+.dgrid{display:grid;gap:6px;max-width:340px;margin:12px auto;background:linear-gradient(#a8c4d8,#7aa0bc);padding:10px;border-radius:10px}
+.dgh,.dgr{display:grid;grid-template-columns:34px repeat(3,1fr);gap:6px;align-items:center}
+.dgh b{text-align:center;font:600 13px/1 'Cinzel',serif;color:#1c3446}.dgr>span{font:600 13px/1 'Cinzel',serif;color:#1c3446;text-align:center}
+.dgc{min-height:48px;border-radius:8px;border:2px solid #4a6a80;background:#e8f0f4;font:700 20px/1 'Cinzel',serif;color:#1c3446;cursor:pointer}
+.dgc[aria-pressed="true"]{background:#9b2a1a;color:#fff;border-color:#5a1408}
+.disc{position:relative;width:min(92vw,420px);aspect-ratio:1;margin:12px auto;border-radius:50%;background:radial-gradient(circle,#6a6258 0,#4a443c 60%,#2e2a24 100%);box-shadow:inset 0 0 30px rgba(0,0,0,.7),0 4px 16px rgba(0,0,0,.4)}
+.disc .dmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:40px;color:#d8c890;opacity:.6}
+.dslot{position:absolute;transform:translate(-50%,-50%);width:27%;height:16%;border-radius:8px;border:2px dashed #b8a878;background:rgba(0,0,0,.25);padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dslot.full{border-style:solid;background:#efe2c2}
+.pc{display:inline-flex;align-items:center;gap:3px}.pc b{font:700 22px/1 'Cinzel',serif;color:#29231F;position:relative}
+.pc .smk{width:16px;height:16px}.pstar{position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:#c8901a;text-shadow:0 0 6px #ffd060}
+.ppool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.ppc{background:#efe2c2;border:2px solid #8a6a3a;border-radius:8px;padding:10px 8px;cursor:pointer}
+.ppc[aria-pressed="true"]{outline:3px solid #9b2a1a;outline-offset:2px}
+.disc.blaze{box-shadow:0 0 40px 10px rgba(255,230,160,.7),inset 0 0 30px rgba(0,0,0,.4);transition:box-shadow 1s}
 
 </style>
 
@@ -330,7 +437,7 @@ const fresh=()=>({start:null,end:null,done:{},got:[],hints:{},extra:0,order:null
 let S=fresh();
 try{const v=JSON.parse(localStorage.getItem('voros-konyv-szovetseg-v3'));if(v)S=Object.assign(fresh(),v)}catch(e){}
 const save=()=>{try{localStorage.setItem('voros-konyv-szovetseg-v3',JSON.stringify(S))}catch(e){}};
-const pen=()=>Object.values(S.hints).reduce((a,b)=>a+b,0)*PEN+(S.extra||0);
+const pen=()=>Object.values(S.hints).reduce((a,b)=>a+(b>=1?3:0)+(b>=2?5*(b-1):0),0)+(S.extra||0);
 const fmt=ms=>{const t=Math.max(0,Math.floor(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t/60)%60,s=t%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
 const el=()=>S.start?((S.end||Date.now())-S.start):0;
 
@@ -480,7 +587,7 @@ function mapSvg(){
   <rect width="1000" height="680" fill="url(#m-vig)" pointer-events="none"/>
   <g font-family="Noto Serif,Georgia,serif" font-style="italic" fill="#5a4636" font-size="16"><text x="180" y="350">A Megye</text><text x="690" y="300" transform="rotate(-80 690 300)">Bakacsinerdő</text><text x="860" y="640">Mordor</text><text x="470" y="630">Fehér-hegység</text><text x="340" y="160">Eriador</text><text x="780" y="420">Rhovanion</text><text x="560" y="500">Fangorn</text></g>
   <g fill="none" stroke="#9b2a1a" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round" opacity=".7"><path d="M214 296 Q240 320 252 336 Q300 300 340 286 Q380 300 414 318 Q460 270 494 268 Q560 300 548 400 Q600 440 636 420 Q660 450 668 490 Q690 520 702 556"/></g>
-  ${Object.entries(L).map(([k,l])=>{const d=k==='final'?false:!!S.done[k],lock=k==='final'&&!fin;
+  ${Object.entries(L).map(([k,l])=>{const d=k==='final'?false:!!S.done[k],lock=k==='final'?!fin:!isOpen(k);
     return `<g class="loc ${d?'done':''} ${lock?'lock':''}" data-k="${k}" tabindex="0" role="button" aria-label="${l.name}${l.sub?' '+l.sub:''}${d?', megoldva':''}${lock?', zárva':''}">
     ${d||lock?'':'<circle class="pulse" cx="'+l.x+'" cy="'+l.y+'" r="14"/>'}<circle class="ring" cx="${l.x}" cy="${l.y}" r="17"/>
     ${d?`<text class="rl" x="${l.x}" y="${l.y+9}" text-anchor="middle">${l.letter}</text>`:k==='final'?`<path d="M${l.x} ${l.y-7}l2 5 5 .5-4 3.5 1.5 5-4.5-3-4.5 3 1.5-5-4-3.5 5-.5z" fill="#9b2a1a"/>`:''}
@@ -495,7 +602,7 @@ function mapPainted(){
   const fin=nDone()===8;
   return `<svg viewBox="0 0 1714 862" role="img" aria-label="Középfölde festett térképe a helyszínekkel">
   <image href="kepek/terkep.jpg" x="0" y="0" width="1714" height="862" preserveAspectRatio="none"/>
-  ${Object.entries(L).map(([k,l])=>{const [x,y]=MXY[k],d=k==='final'?false:!!S.done[k],lock=k==='final'&&!fin;
+  ${Object.entries(L).map(([k,l])=>{const [x,y]=MXY[k],d=k==='final'?false:!!S.done[k],lock=k==='final'?!fin:!isOpen(k);
     return `<g class="loc ${d?'done':''} ${lock?'lock':''}" data-k="${k}" tabindex="0" role="button" aria-label="${l.name}${l.sub?' '+l.sub:''}${d?', megoldva':''}${lock?', zárva':''}">
     <circle class="hit" cx="${x}" cy="${y}" r="34"/>
     ${d||lock?'':'<circle class="pulse" cx="'+x+'" cy="'+y+'" r="15"/>'}<circle class="ring" cx="${x}" cy="${y}" r="17"/>
@@ -507,13 +614,13 @@ function home(){
   const fin=nDone()===8;
   $('#stage').innerHTML=`<div class="wrap page">
   <div class="intro"><p style="text-align:center;margin:0 0 10px"><button class="btn ghost" id="narb" aria-pressed="false">▶ Felolvasás</button></p><details class="story" ${S.start?'':'open'}><summary><h2>A Vörös Könyv elveszett titka</h2><span class="small">${S.start?'A történet újraolvasása':''}</span></summary><p class="drop">Középfölde fölött egyre sötétebb árnyék terül el. Mordor földjén a Sötét Úr ismét erőre kapott, és mindent látó Szeme fáradhatatlanul kutat az Egy Gyűrű után.</p><p>A Megye békés dombjai között azonban kezdetét vette egy utazás, amely örökre megváltoztathatja Középfölde sorsát. Egy fiatal hobbit, Zsákos Frodó vállalta a küldetést, hogy elvigye a Gyűrűt messze otthonától, dacolva mindazokkal a veszélyekkel, amelyek az út során leselkednek rá.</p><p>Frodó a Vörös Könyv lapjain örökítette meg a Gyűrű Szövetségének kalandjait: a Megye meghitt otthonait, Bree titokzatos fogadóját, Széltető ősi romjait, Mória sötét mélységeit és a tündék varázslatos birodalmát.</p><p>Ám valami történt. A könyv lapjai összekeveredtek, és nyolc történetből eltűnt egy-egy betű. Ezek a betűk együtt egy titkos szót rejtenek, amelyre Frodónak nagyobb szüksége lesz, mint azt bárki sejtené.</p><p>Amon Hen ősi csúcsán ugyanis a Sötét Úr Szeme már őt keresi. Az idő fogy, az árnyék közeledik, és Frodó sorsa most a ti kezetekben van.</p><p>A küldetésetek, hogy bejárjátok Középfölde nyolc helyszínét, megfejtsétek az ott rejtőző rejtvényeket, és visszaszerezzétek a Vörös Könyv elveszett betűit. A helyszíneket tetszőleges sorrendben fedezhetitek fel. Minden sikeresen teljesített próba után egy vörös pecsét és egy elveszett betű lesz a jutalmatok.</p><p>Ha mind a nyolc betűt összegyűjtöttétek, megnyílik előttetek az út Amon Hen csúcsára, ahol az utolsó próbatétel vár rátok.</p><p>Vajon sikerül megfejtenetek a Vörös Könyv titkát, mielőtt a Szem megtalálja Frodót?</p><p class="fin">Középfölde sorsa a kezetekben van. A kaland most kezdődik…</p></details>
-  <p class="small">${S.start?'':'Az idő az első helyszín megnyitásakor indul. '}Minden helyszínen két fejtörő vár rátok, a betű a második után jár. Minden tipp 5 perc büntetés, minden hibás válasz 1 perc. Nagyjából másfél-két óra. A feladatok felnőtteknek szólnak: logika, következtetés, egy kis nyelvészet. A könyv ismerete segít, de mindegyik megoldható a lapon lévő nyomokból.</p></div>
+  <p class="small">${S.start?'':'Az idő az első helyszín megnyitásakor indul. '}Zsákos-dombon, a kandallónál és Széltetőn két fejtörő vár rátok, a többi öt helyszínen három. A betű mindenhol az utolsó után jár. A helyszínek a történet sorrendjében nyílnak meg, és ami az egyiken kiderül, az később is kell: a Vörös Könyv jegyzetei mindent megőriznek. Egy feladatnál az első tipp 3, a második 5 perc büntetés, minden hibás válasz 1 perc. Nagyjából másfél-két óra. A feladatok felnőtteknek szólnak: logika, következtetés, egy kis nyelvészet. A könyv ismerete segít, de mindegyik megoldható a lapon lévő nyomokból.</p></div>
   <div class="mapbox painted">${mapPainted()}</div>
-  <p class="legend">${fin?'Mind a nyolc betű megvan. Fel Amon Henre!':`Koppintsatok egy pecsétre. Amon Hen akkor nyílik meg, ha mind a nyolc betű megvan (${nDone()}/8).`}</p>
-  <div class="back"><span class="small">A haladás ebben a böngészőben mentve.</span><button class="btn ghost" id="reset">Elölről</button></div></div>`;
-  const open=k=>{if(k==='final'&&!fin)return;if(!S.start){S.start=Date.now()}S.cur=k;save();page(k)};
+  <p class="legend">${fin?'Mind a nyolc betű megvan. Fel Amon Henre!':`Koppintsatok a következő pecsétre: a helyszínek a történet sorrendjében nyílnak meg. Amon Hen akkor nyílik meg, ha mind a nyolc betű megvan (${nDone()}/8).`}</p>
+  <div class="back"><span class="small">A haladás ebben a böngészőben mentve.</span><button class="btn ghost" id="notesb">📖 Jegyzetek</button><button class="btn ghost" id="reset">Elölről</button></div></div>`;
+  const open=k=>{if(k==='final'&&!fin)return;if(k!=='final'&&!isOpen(k)){const lg=document.querySelector('.legend');if(lg)lg.textContent=`${L[k].name} még zárva van: a helyszínek a történet sorrendjében nyílnak meg. Előbb fejezzétek be: ${L[KEYS[KEYS.indexOf(k)-1]].name}.`;return}if(!S.start){S.start=Date.now()}S.cur=k;save();page(k)};
   document.querySelectorAll('.loc').forEach(g=>{g.onclick=()=>open(g.dataset.k);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(g.dataset.k)}}});
-  $('#reset').onclick=()=>{if($('#reset').dataset.c){S=fresh();save();home();return}$('#reset').dataset.c=1;$('#reset').textContent='Biztosan? Koppints újra'};
+  $('#notesb').onclick=showNotes;$('#reset').onclick=()=>{if($('#reset').dataset.c){S=fresh();save();home();return}$('#reset').dataset.c=1;$('#reset').textContent='Biztosan? Koppints újra'};
 }
 
 /* ---------- közös lapelemek ---------- */
@@ -529,20 +636,20 @@ const HINTS={
  final:['Tegyétek a betűket aszerint sorba, ahogy a Szövetség útján egymás után történtek, Zsákos-dombtól az Anduinig.','Frodó ezt a nevet kiáltotta a Széltetőn, amikor a Lovasok rátámadtak: ELBERETH.']
 };
 function hintsHtml(k){const u=S.hints[k]||0,l=HINTS[k];let h='<div class="hints">';for(let i=0;i<u;i++)h+=`<div class="hint">${l[i]}</div>`;
-  if(u<l.length&&!S.done[k])h+=`<div><button class="btn ghost" id="hb">${u?'Még egy tipp':'Gandalf tanácsa'} (+${PEN} perc)</button></div>`;return h+'</div>'}
+  if(u<l.length&&!S.done[k])h+=`<div><button class="btn ghost" id="hb">${u?'Még egy tipp':'Gandalf tanácsa'} (+${u?5:3} perc)</button></div>`;return h+'</div>'}
 const BAD=1;
-const miss=t=>{S.extra=(S.extra||0)+BAD;save();bar();msg(t+` (+${BAD} perc)`,'bad')};
+const miss=t=>{if(window.__solved)return;S.extra=(S.extra||0)+BAD;save();bar();msg(t+` (+${BAD} perc)`,'bad')};
 const msg=(t,c)=>{const m=$('#msg');if(!m)return;m.className='msg '+(c||'');m.textContent=t;if(c==='bad'){m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake')}};
 const inp=(ph,id)=>`<form class="ans" id="${id||'f'}"><input id="${id?id+'i':'in'}" autocomplete="off" aria-label="Válasz" placeholder="${ph}"><button class="btn">Kimondom</button></form>`;
 
 const IMGS=['party','bree','weather','fire','council','moria','lorien','anduin','final'];
 const GLOW={party:[[34,12],[55,19],[47,24],[58.5,30],[37.5,26],[24,22],[29,28],[45,42],[5,52],[67,22],[80,26]]};
 const pic=(k,vig)=>IMGS.includes(k)?`<figure class="scene scene-${k}" aria-hidden="true"><img src="kepek/${k}.jpg" alt="" onerror="this.closest('figure').outerHTML=''">${(GLOW[k]||[]).map(([x,y],i)=>`<i class="lglow" style="left:${x}%;top:${y}%;animation-delay:-${(i*0.73)%3}s"></i>`).join('')}</figure>`:vig;
-function frame(k,vig,place,title,body,hk){hk=hk||k;
+function frame(k,vig,place,title,body,hk){hk=hk||window.__hk||k;
   bar();
   $('#stage').innerHTML=`<article class="wrap page loc-${k}">${pic(k,vig)}<p class="pl">${place}</p><h2>${title}</h2>${body}<div class="msg" id="msg"></div><div id="hz">${hintsHtml(hk)}</div>
-  <div class="back"><button class="btn ghost" id="tomap">← Vissza a térképre</button></div></article>`;
-  $('#tomap').onclick=home;
+  <div class="back"><button class="btn ghost" id="tomap">← Vissza a térképre</button><button class="btn ghost" id="notesb">📖 A Vörös Könyv jegyzetei</button></div></article>`;
+  $('#tomap').onclick=home;$('#notesb').onclick=showNotes;
   bindHint(hk);window.scrollTo({top:$('#bar').offsetTop,behavior:'smooth'});
 }
 function bindHint(k){const hb=$('#hb');if(hb)hb.onclick=()=>{S.hints[k]=(S.hints[k]||0)+1;save();bar();$('#hz').innerHTML=hintsHtml(k);bindHint(k)}}
@@ -573,24 +680,35 @@ const rune=(c,x,y,col,sw)=>`<path transform="translate(${x} ${y})" d="${RUNE[c]}
 
 /* ---------- a Gyűrű a tűzben: tündeírás ---------- */
 const TG={T:['I','d'],D:['I','db'],N:['I','n'],S:['I','u'],Z:['I','ub'],P:['II','d'],B:['II','db'],M:['II','n'],F:['II','u'],V:['II','ub'],K:['III','d'],G:['III','db'],H:['III','u']};
-function tg(c,dots,col){const [ser,man]=TG[c],x=ser==='II'?18:8;let d='';
+function tg(c,dots,col){if(c==='A')return `<svg viewBox="-2 -10 28 56" class="tgl">${[[7,26],[19,26],[13,16]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${col}"/>`).join('')}</svg>`;const [ser,man]=TG[c],x=ser==='II'?18:8;let d='';
   d+=man[0]==='d'?`M${x} 14V42`:man==='n'?`M${x} 14V30`:`M${x} 0V30`;
   if(man==='db')d+=`M${x-5} 37H${x+5}`;if(man==='ub')d+=`M${x-5} 5H${x+5}`;
   d+=ser==='I'?'M8 14Q22 14 22 22Q22 30 8 30':ser==='II'?'M18 14Q4 14 4 22Q4 30 18 30':'M8 14Q17 14 17 18Q17 22 8 22M8 22Q17 22 17 26Q17 30 8 30';
   const dt=dots?[11,16,21].map(cx=>`<circle cx="${cx}" cy="-5" r="1.9" fill="${col}"/>`).join(''):'';
   return `<svg viewBox="-2 -10 28 56" class="tgl"><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${dt}</svg>`}
-function tgIn(c,dots,col,sw){const [ser,man]=TG[c],x=ser==='II'?18:8;let d='';
+function tgIn(c,dots,col,sw){if(c==='A')return [[7,26],[19,26],[13,16]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${col}"/>`).join('');const [ser,man]=TG[c],x=ser==='II'?18:8;let d='';
   d+=man[0]==='d'?`M${x} 14V42`:man==='n'?`M${x} 14V30`:`M${x} 0V30`;
   if(man==='db')d+=`M${x-5} 37H${x+5}`;if(man==='ub')d+=`M${x-5} 5H${x+5}`;
   d+=ser==='I'?'M8 14Q22 14 22 22Q22 30 8 30':ser==='II'?'M18 14Q4 14 4 22Q4 30 18 30':'M8 14Q17 14 17 18Q17 22 8 22M8 22Q17 22 17 26Q17 30 8 30';
   return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw||2.6}" stroke-linecap="round" stroke-linejoin="round"/>`+(dots?[11,16,21].map(cx=>`<circle cx="${cx}" cy="-5" r="2" fill="${col}"/>`).join(''):'')}
+/* tündeírás-táblázat: oszlop = hol képződik a hang (az ív), sor = hogyan (a szár) */
+const TGK=['T','D','P','M','F','V','K'];
+function tgTable(){
+  const cols=[['I','Fognál, a nyelv hegyével','az ív jobbra nyílik'],['II','Az ajkakkal','az ív balra nyílik'],['III','Hátul, a torokban','dupla ív']];
+  const rows=[['d','Hosszú szár lefelé','zárt hang: a levegő egy pillanatra elakad, mint a p-nél'],['db','Lefelé + keresztvonás alul','ugyanez zöngésen: a torok is zümmög, mint a b-nél'],['n','Rövid szár, csak az ív magasságáig','orrhang: az orron át szól, mint az m'],['u','Szár felfelé','súrlódó hang: sziszeg vagy fúj, mint az f'],['ub','Felfelé + keresztvonás felül','ugyanez zöngésen, mint a v']];
+  const cell=(s,m)=>{const c=Object.keys(TG).find(k=>TG[k][0]===s&&TG[k][1]===m);if(!c)return `<td class="tge">–</td>`;const k=TGK.includes(c);return `<td>${tg(c,0,'#29231F')}<b class="${k?'':'q'}">${k?c:'?'}</b></td>`};
+  return `<div class="tgw"><table class="tgt"><thead><tr><th></th>${cols.map(([n,a,b])=>`<th>${a}<small>${b}</small></th>`).join('')}</tr></thead><tbody>${rows.map(([m,a,b])=>`<tr><th>${a}<small>${b}</small></th>${cols.map(([s])=>cell(s,m)).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="small">A „?” jeleket nektek kell kikövetkeztetni: nézzétek meg, melyik oszlopban (hol képződik a hang) és melyik sorban (hogyan) állnak.</p>
+  <div class="note"><p><b>Magánhangzók:</b> a jel fölötti három pont A hangot jelent, amely <i>a jel előtt</i> hangzik el. Például ${tg('T',1,'#29231F')} = AT.</p><p><b>Mintaszó:</b> ${['P','T','K'].map((c,i)=>tg(c,i>0,'#29231F')).join('')} = P + AT + AK = PATAK</p><p><b>A pont</b> a sorban a szavak határát jelöli.</p></div>`;
+}
+
 function fire(){
-  const SL=[['*'],['S',1],['H',0],['.'],['N',0],['Z',1],['G',0],['.']],N=SL.length;
+  const SL=[['*'],['A',0],['S',0],['H',0],['.'],['N',0],['A',0],['Z',0],['G',0],['.']],N=SL.length;
   let st='fire',heat=0,full=false,rot=200,raf=0,last=0,warned=false;
   frame('fire',V.fire,'Zsákos-domb, egy tavaszi reggel, tizenhét évvel később','A Gyűrű a tűzben',`
   <p class="drop">Gandalf visszatért, és komolyabb, mint valaha. Elkéri Frodótól a kis aranykarikát, és mielőtt bárki megszólalhatna, a kandalló parazsába veti. „Ne félj, nem lesz baja. És ha kiveszed, nem lesz forró.”</p>
-  <div class="note"><p>„A tűz előhozza, ami rejtve van. Várd meg, amíg egészen átizzik, aztán vedd ki, és forgasd körbe: a betűk körbefutnak rajta. Tündebetűk, de a nyelv nem tündenyelv. A tündék nem betűket írnak, hanem hangokat: a jel íve megmutatja, hol formálod a hangot, a szára pedig azt, hogyan. A felirat egy apró lánggal kezdődik.”</p></div>
-  <div class="fc" id="fc"><img src="kepek/fireclose.jpg" alt="Az Egy Gyűrű a kandalló parazsában"><i class="fglow" id="fg"></i><i class="fglow2" id="fg2"></i><button class="rhit" id="rhit" aria-label="A Gyűrű: kivétel vagy visszatétel"></button></div>
+  <div class="note"><p>„A tűz előhozza, ami rejtve van. Várd meg, amíg egészen átizzik, aztán vedd ki a fogóval (puszta kézzel ne nyúlj a parázsba!), és forgasd körbe: a betűk körbefutnak rajta. Tündebetűk, de a nyelv nem tündenyelv. A felirat egy apró lánggal kezdődik, a kis pont pedig a szavak határát jelzi. Bilbó betűkulcsa elveszett, de Gandalf hagyott egy cetlit.”</p></div>
+  <div class="fc" id="fc"><img src="kepek/fireclose.jpg" alt="Az Egy Gyűrű a kandalló parazsában"><i class="fglow" id="fg"></i><i class="fglow2" id="fg2"></i><div class="fout" aria-hidden="true"><svg viewBox="0 0 400 250"><defs><radialGradient id="frg" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#ff8a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient><linearGradient id="fgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".45" stop-color="#e0a83a"/><stop offset="1" stop-color="#8a5a14"/></linearGradient><linearGradient id="fir" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2a2e"/><stop offset=".5" stop-color="#6a6a72"/><stop offset="1" stop-color="#2a2a2e"/></linearGradient></defs><ellipse cx="200" cy="150" rx="78" ry="48" fill="url(#frg)"/><path d="M392 6 L236 128 M400 30 L246 140" stroke="url(#fir)" stroke-width="9" stroke-linecap="round"/><path d="M236 128 Q226 136 232 146 M246 140 Q252 150 240 156" stroke="#3a3a40" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="200" cy="150" rx="46" ry="24" fill="none" stroke="url(#fgo)" stroke-width="12"/><ellipse cx="200" cy="146" rx="46" ry="24" fill="none" stroke="#fff6d0" stroke-width="2" opacity=".6"/></svg><span>A Gyűrű kint van, a fogó tartja</span></div><button class="rhit" id="rhit" aria-label="A Gyűrű: kivétel vagy visszatétel"></button></div>
   <div class="pat fbar"><i id="ht" style="width:0%;transition:none"></i></div><p class="fl" id="hl">A parázs körülöleli a karikát…</p>
   <div class="row" style="justify-content:center"><button class="btn" id="tog">Kiveszem a fogóval</button></div>
   <div class="cave" id="bb" hidden style="padding:10px 10px 14px">
@@ -602,13 +720,16 @@ function fire(){
      <g id="gw" style="filter:drop-shadow(0 0 3px #ff4a0a) drop-shadow(0 0 8px #ff8a2a)"></g>
      <path d="M20 26 Q170 0 320 26" fill="none" stroke="#3a2408" stroke-width="1.5"/><path d="M20 104 Q170 130 320 104" fill="none" stroke="#2a1604" stroke-width="2"/></svg>
     <div class="row" style="justify-content:center;margin-top:6px"><button class="btn" id="rl" aria-label="Forgatás balra" style="background:#d8e4d0;color:#0c1210">◀</button><span class="small" style="color:#c8b8a0">Húzd oldalra a karikát a forgatáshoz</span><button class="btn" id="rr" aria-label="Forgatás jobbra" style="background:#d8e4d0;color:#0c1210">▶</button></div>
+    <div class="mag" id="mag" aria-live="polite"></div>
   </div>
-  <p class="lbl">Bilbó jegyzete a tündeírásról, a Vörös Könyv hátuljáról</p>
-  <div class="key">${['T','D','P','M','F','V','K'].map(c=>`<div>${tg(c,0,'#2b1d10')}${c}</div>`).join('')}</div>
-  <p class="small">Mintaszó: ${['P','T','K'].map((c,i)=>tg(c,i>0,'#2b1d10')).join('')} = PATAK</p>
-  ${inp('Mi áll a Gyűrűn?')}`);
-  const toggle=()=>{if(st==='fire'){st='out';if(full){$('#bb').hidden=false;setTimeout(()=>$('#bb').scrollIntoView({behavior:'smooth',block:'center'}),50)}else warned=true}else{st='fire';warned=false}kick()};
-  $('#tog').onclick=toggle;$('#rhit').onclick=toggle;
+  
+  ${tgTable()}
+  <p class="small" id="fwait" style="text-align:center;font-style:italic">A feliratot csak akkor tudjátok leírni, ha az átizzott Gyűrűt a fogóval kivettétek és körbeforgattátok.</p>
+  <div id="fans" hidden>${inp('Mi áll a Gyűrűn?')}</div>`);
+  let seen=false;
+  const toggle=()=>{if(st==='fire'){st='out';if(full){seen=true;$('#bb').hidden=false;$('#fans').hidden=false;$('#fwait').hidden=true;setTimeout(()=>$('#bb').scrollIntoView({behavior:'smooth',block:'center'}),50)}else warned=true}else{st='fire';warned=false;$('#bb').hidden=true}kick()};
+  $('#tog').onclick=toggle;
+  $('#rhit').onclick=()=>{if(st==='fire')return miss('Puszta kézzel nyúltál a parázsba! Frodó felszisszen, és fújja az ujjait. Gandalf: „A fogót, te bolond hobbit!”');toggle()};
   const band=$('#band');let bd=null;
   band.addEventListener('pointerdown',e=>{bd=e.clientX;try{band.setPointerCapture(e.pointerId)}catch(_){}});
   band.addEventListener('pointermove',e=>{if(bd===null)return;const r=band.getBoundingClientRect();rot+=(e.clientX-bd)/r.width*220;bd=e.clientX;kick()});
@@ -619,10 +740,14 @@ function fire(){
       const col=`rgba(255,${110+Math.round(90*vis)},${30+Math.round(60*vis)},${(vis*Math.pow(c,.6)).toFixed(3)})`;
       let inner='';if(g[0]==='*')inner=`<path d="M12 40 Q4 28 10 18 Q12 26 16 24 Q14 14 20 6 Q26 22 20 40Z" fill="${col}"/>`;else if(g[0]==='.')inner=`<circle cx="12" cy="22" r="2.4" fill="${col}"/>`;else inner=tgIn(g[0],g[1],col,3.4);
       const ty=47-9*c;h+=`<g transform="translate(${(x-14*sx*1.2).toFixed(1)} ${ty.toFixed(1)}) scale(${(sx*1.2).toFixed(3)} 1.2) skewX(-16)">${inner}</g>`});
-    $('#gw').innerHTML=h}
+    $('#gw').innerHTML=h;
+    let fi=0,fc=-2;SL.forEach((g,i)=>{const c=Math.cos((i*360/N+rot)*Math.PI/180);if(c>fc){fc=c;fi=i}});const g=SL[fi];
+    const big=g[0]==='*'?`<svg viewBox="0 0 24 48" class="tgl" aria-hidden="true"><path d="M12 40 Q4 28 10 18 Q12 26 16 24 Q14 14 20 6 Q26 22 20 40Z" fill="#ffb060"/></svg>`:g[0]==='.'?`<svg viewBox="0 0 24 48" class="tgl" aria-hidden="true"><circle cx="12" cy="24" r="3.4" fill="#ffb060"/></svg>`:tg(g[0],0,'#ffcf8a');
+    $('#mag').innerHTML=vis<.35?'<i>A jelek elhalványultak.</i>':`<span class="mlab">Nagyító: a karika elején álló jel</span>${big}<span class="mnum">${fi===0?'a kis láng: itt kezdődik a felirat':g[0]==='.'?fi+'. jel: pont, szóköz':fi+'. jel a lángtól'}</span>`}
   function step(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!$('#fc')){raf=0;return}
     if(st==='fire')heat=Math.min(1,heat+dt/5);else heat=Math.max(0,heat-dt/(full?28:6));
     if(heat>=1&&st==='fire')full=true;if(heat<.15)full=false;
+    if(!full&&!$('#bb').hidden)$('#bb').hidden=true;
     const inF=st==='fire';$('#fg').style.opacity=inF?(heat*.95).toFixed(2):0;$('#fg2').style.opacity=inF?Math.max(0,heat*1.4-.4).toFixed(2):0;
     $('#fc').classList.toggle('out',!inF);$('#ht').style.width=heat*100+'%';
     $('#tog').textContent=inF?'Kiveszem a fogóval':'Visszateszem a tűzbe';
@@ -630,14 +755,14 @@ function fire(){
     if(inF)L.textContent=heat<1?`A parázs körülöleli a karikát… ${Math.round(heat*100)}%`:'Átizzott. Gandalf: „Most! Vedd ki!”';
     else if(full)L.textContent='Tűzbetűk futnak körbe a karikán. Forgasd, hogy mindet lásd!';
     else if(warned&&heat>0)L.textContent='Gandalf a fejét rázza: „Túl korán. Tedd vissza, és várd meg, amíg egészen átizzik.”';
-    else if(!$('#bb').hidden)L.textContent='Kihűlt, a betűk eltűntek. Tedd vissza a tűzbe.';
+    else if(seen)L.textContent='Kihűlt, a betűk eltűntek. Tedd vissza a tűzbe, és vedd ki újra a fogóval.';
     else L.textContent='A Gyűrű kint van, hideg. Tedd vissza a tűzbe.';
     if(!$('#bb').hidden)drawBand();
     const busy=inF?heat<1:heat>0;
     if(busy)raf=requestAnimationFrame(step);else raf=0}
   function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
   kick();
-  $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));
+  $('#f').onsubmit=e=>{e.preventDefault();if(!seen)return msg('Előbb vegyétek ki a Gyűrűt a fogóval, és olvassátok el a feliratot.','bad');const h=hash(norm($('#in').value));
     if(h===1612439561)return win('fire','Gandalf elsápad. „Fekete beszéd, Mordor nyelve. Azt jelenti: egy gyűrű. Ez az Egy Gyűrű, Frodó, és el kell vinni oda, ahol készült.”');
     ($('#in').value.trim()?miss('Gandalf a fejét rázza. Nem ezt írják a tűzbetűk.'):msg('Írjatok be valamit.','bad'))};
 }
@@ -646,15 +771,13 @@ function fire(){
 function bree(){
   let who=null;
   frame('bree',V.bree,'Bree, a Pajkos Póni fogadó, egy esős este','A csuklyás idegen',`
-  <p class="drop">Gandalf késve küldött levele csak a fogadós zsebéből kerül elő: „Bree-ben egy barát vár rád. Egy kettétört kardot hord magánál.” A söntésben öt asztal áll sorban, a kandallótól (1.) a hordókig (5.). Mindegyiknél egy csuklyás idegen ül, az arcukat nem látni. Egyikük bree-i, egy délről jött, egy a Megyéből, egy törp a Kék-hegységből, és egy a vadonból. Mindegyiknél van valami rejtett holmi: egy törött kard, egy pipa, egy tőr, egy lant vagy egy térkép. Samu fülel, a fogadós fecseg, és lassan összeáll a kép.</p>
+  <p class="drop">Gandalf levele szerint Bree-ben egy barát vár rátok, aki egy kettétört kardot hord magánál. A söntésben öt asztal áll sorban, a kandallótól (1.) a hordókig (5.). Mindegyiknél egy csuklyás idegen ül, az arcukat nem látni. Egyikük bree-i, egy délről jött, egy a Megyéből, egy törp a Kék-hegységből, és egy a vadonból. Mindegyiknél van valami rejtett holmi: egy törött kard, egy pipa, egy tőr, egy lant vagy egy térkép. Samu fülel, a fogadós fecseg, és lassan összeáll a kép.</p>
   <div class="note"><p>A kandalló melletti asztalnál tejet isznak.</p><p>A középső asztalnál sört.</p><p>A bree-i a 2. asztalnál ül.</p><p>A délről jött idegen a sor egyik szélén ül, és nála van a tőr.</p><p>A törp és a délről jött idegen között legalább két asztal van.</p><p>A lantot a törp hozta.</p><p>A térkép közelebb van a kandallóhoz, mint a lant.</p><p>Aki vizet iszik, a megyei utazó szomszédja.</p><p>Aki a vadonból jött, nem iszik semmit.</p><p>A pipázó a törött kard gazdájának szomszédja.</p><p>A törött kard gazdája nem iszik se sört, se bort, se vizet.</p></div>
   <div class="cands" id="cd">${[1,2,3,4,5].map(k=>`<button class="cand" data-k="${k}" aria-pressed="false"><b>${k}. asztal</b><small>${k===1?'a kandallónál':k===5?'a hordóknál':'csuklyás alak'}</small></button>`).join('')}</div>
   <div class="row"><button class="btn" id="go">Odaülök hozzá</button></div><div id="p2"></div>`);
   $('#cd').onclick=e=>{const b=e.target.closest('.cand');if(!b)return;who=+b.dataset.k;document.querySelectorAll('#cd .cand').forEach(x=>x.setAttribute('aria-pressed',x===b));msg('')};
   $('#go').onclick=()=>{if(who===null)return msg('Válasszatok egy asztalt.','bad');if(who!==4){S.extra=(S.extra||0)+2;save();bar();return msg('Az idegen gyanakodva méreget titeket. Nem ő az, és most már a fél söntés rátok figyel. (+2 perc)','bad')}
-    $('#go').disabled=true;msg('A vadonból jött idegen hátrahajtja a csuklyáját. „Itt Vándornak hívnak.” A levél alján Gandalf leírta az igazi nevét is.','ok');
-    $('#p2').innerHTML=inp('Vándor igazi neve','n');
-    $('#n').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#ni').value));if(h===3834359155||h===3230166004)return win('bree','„Ha én lennék, akit keresnek, már rég halottak lennétek.” Vándor felveszi a törött kardot. Hajnalban indultok, nem az úton, hanem a vadonon át.');($('#ni').value.trim()?miss('A levél aláírása mást mond.'):msg('Írjátok be a nevét.','bad'))}};
+    $('#go').disabled=true;win('bree','A vadonból jött idegen hátrahajtja a csuklyáját. „Itt Vándornak hívnak, de látom, ti már tudjátok az igazi nevemet.” Aragorn felveszi a törött kardot. „Ha én lennék, akit keresnek, már rég halottak lennétek.”')};
 }
 
 /* ---------- Széltető: a királyfű ---------- */
@@ -707,16 +830,16 @@ function party(){
 
 /* ---------- 5. Elrond tanácsa ---------- */
 function council(){
-  const C=[['Frodó','hobbit, a Gyűrűhordozó',1],['Bilbó','hobbit, öreg már',0],['Samu','hobbit, kertész',1],['Trufa','hobbit, Bakföldről',1],['Pippin','hobbit, Tuk-ivadék',1],['Gandalf','mágus',1],['Aragorn','ember, északi kósza',1],['Boromir','ember, Gondorból',1],['Faramir','ember, Gondorból',0],['Legolas','tünde, a Bakacsinerdőből',1],['Glorfindel','tünde, Völgyzugolyból',0],['Elladan','tünde, Elrond fia',0],['Gimli','törp, a Hegyből',1],['Glóin','törp, a Hegyből',0]];
+  const C=[['Frodó','hobbit, a Gyűrűhordozó',1],['Bilbó','hobbit, öreg már',0],['Samu','hobbit, kertész',1],['Trufa','hobbit, Bakföldről',1],['Pippin','hobbit, Tuk-ivadék',1],['Gandalf','mágus, a szürke vándor',1],['Aragorn','ember, északi kósza',1],['Boromir','ember, Gondorból, Faramir bátyja',1],['Faramir','ember, Gondorból, Boromir öccse',0],['Legolas','tünde, a Bakacsinerdőből',1],['Glorfindel','tünde, Elrond házából',0],['Elladan','tünde, Elrond fia',0],['Gimli','törp, Glóin fia',1],['Glóin','törp, Gimli apja',0]];
   const sel=new Set();
   frame('council',V.council,'Völgyzugoly, egy őszi reggelen','Kilenc gyalogos',`
   <p class="drop">A tanács véget ért: a Gyűrűt délre kell vinni, a tűzbe. Elrond kilenc társat választ, a Kilenc Lovas ellen. A jelöltek ott ülnek a teraszon.</p>
-  <div class="note"><p>„Kilencen legyenek, ahogy kilencen üldözik őket.”</p><p>„A Gyűrűhordozó mellett a Szabad Népek mindegyike képviseltesse magát: a tündék, a törpök és az emberek is. Az emberek közül kettő menjen: aki északról jött, és aki délről érkezett erre a tanácsra.”</p><p>„A szürke vándor velük tart.”</p><p>„Saját házamból nem küldök senkit. A törp apja a tanácsban beszélt, de az útra a fiatalabb vállalkozzon.”</p><p>„A Gyűrűhordozó vihet magával barátokat, de a legidősebb hobbit itt marad.”</p></div>
+  <div class="note"><p>„Kilencen legyenek, ahogy kilencen üldözik őket.”</p><p>„A Gyűrűhordozó mellett a Szabad Népek mindegyike képviseltesse magát: a tündék, a törpök és az emberek is. Az emberek közül kettő menjen: aki északról jött, és a két gondori testvér közül az idősebb.”</p><p>„A szürke vándor velük tart.”</p><p>„Saját házamból nem küldök senkit. A törp apja a tanácsban beszélt, de az útra a fiatalabb vállalkozzon.”</p><p>„A Gyűrűhordozó vihet magával barátokat, de a legidősebb hobbit itt marad.”</p></div>
   <div class="cands" id="cd">${C.map((c,k)=>`<button class="cand" data-k="${k}" aria-pressed="false"><b>${c[0]}</b><small>${c[1]}</small></button>`).join('')}</div>
   <div class="row"><button class="btn" id="go">Útnak indulnak</button><span class="small" id="cn">0 / 9 kiválasztva</span></div>`);
   $('#cd').onclick=e=>{const b=e.target.closest('.cand');if(!b)return;const k=+b.dataset.k;if(sel.has(k))sel.delete(k);else{if(sel.size>=9)return msg('Kilencnél több nem mehet.','bad');sel.add(k)}b.setAttribute('aria-pressed',sel.has(k));$('#cn').textContent=sel.size+' / 9 kiválasztva';msg('')};
   $('#go').onclick=()=>{if(sel.size!==9)return msg('Pontosan kilencen indulnak.','bad');const wrong=[...sel].filter(k=>!C[k][2]).length;
-    if(!wrong)return win('council','„Kilenc gyalogos a Kilenc Lovas ellen.” December végén, szürke égbolt alatt, a Szövetség elhagyja Völgyzugolyt.');miss(`Elrond megrázza a fejét: ${wrong} társ nem tartozik ide.`)};
+    if(!wrong)return win('council','„Kilenc gyalogos a Kilenc Lovas ellen.” Mielőtt azonban útnak indulnának, Bilbó még magához hívja Frodót és a barátait.');miss(`Elrond megrázza a fejét: ${wrong} társ nem tartozik ide.`)};
 }
 
 /* ---------- 6. Mória: Durin népe ---------- */
@@ -726,7 +849,7 @@ function moria(){
   const A={a:'Thráin',b:'Thorin',c:'Frerin',d:'Dís',e:'Fíli',f:'Kíli',g:'Balin',h:'Dwalin',i:'Óin',j:'Glóin',k:'Gimli'};
   frame('moria',V.moria,'Mória, a Mazarbul-terem','Balin sírjánál',`
   <p class="drop">A teremben egy fehér kőlap, rajta rúnák: itt nyugszik Balin, Fundin fia, Mória ura. Mellette egy szétszakadt, megperzselt könyv. Gimli térdre ereszkedik, és kéri, hogy írjátok be a lapra Durin népének nemzetségét, ahogy a töredékekből kiolvasható.</p>
-  <div class="note"><p>…Thrór fia Thráin volt, a gyűrű utolsó törp őrzője…</p><p>…Thráin gyermekei közül a legidősebb a Tölgypajzs nevet kapta, a középső ifjan elesett Azanulbizarnál, a legfiatalabb leány volt…</p><p>…a leány két fia nagybátyjuk oldalán esett el az Öt Sereg csatájában. A szőke volt az idősebb…</p><p>…Fundin két fia közül az idősebb lett Mória ura…</p><p>…Gróin két fia közül az ifjabb járt a Magányos Hegynél, és az ő fia lett a Szövetség törpje…</p></div>
+  <div class="note"><p>…Thrór egyetlen fia Thráin volt…</p><p>…Thráin három gyermeke Thorin, Frerin és Dís. Frerin se nem a legidősebb, se nem a legifjabb, Dís pedig fiatalabb volt Thorinnál…</p><p>…Dís két fia Fíli és Kíli. Kíli öccse volt a bátyjának…</p><p>…Fundin fiai Balin és Dwalin. Balin, aki később Mória ura lett, idősebb volt Dwalinnál…</p><p>…Gróin fiai Óin és Glóin. Óin volt az idősebb, Glóin fia pedig Gimli, a Szövetség törpje…</p></div>
   <p class="small">Mindenhol balra az idősebb.</p>
   <div class="tree">
    <div class="fam"><span class="fx">Thrór</span><div class="gen">${slot('a','fia')}</div><div class="gen">${slot('b','legidősebb unoka')}${slot('c','középső unoka')}${slot('d','legifjabb unoka')}</div><div class="gen">${slot('e','a leány idősebb fia')}${slot('f','a leány ifjabb fia')}</div></div>
@@ -736,7 +859,7 @@ function moria(){
   <div class="row"><button class="btn" id="go">A lapra írom</button></div>`);
   $('#go').onclick=()=>{let bad=0,empty=0;for(const id in A){const s=$('#'+id);if(!s.value)empty++;else if(s.value!==A[id])bad++}
     if(empty)return msg(`Még ${empty} név hiányzik.`,'bad');if(bad)return miss(`Gimli összeráncolja a homlokát: ${bad} név nem a helyén van.`);
-    win('moria','Gimli halkan felolvassa a neveket. A mélyből dobszó felel: dum, dum. Ideje továbbmenni.')};
+    win('moria','Gimli halkan felolvassa a neveket. Aztán észreveszi, hogy a sír mellett egy megperzselt, szétszakadt könyv hever.')};
 }
 
 /* ---------- 7. Galadriel ajándékai ---------- */
@@ -746,6 +869,7 @@ function lorien(){
   const order=[3,0,5,1,6,2,4];
   frame('lorien',V.lorien,'Lothlórien, a búcsú napján','Galadriel ajándékai',`
   <p class="drop">A folyóparton a Hölgy búcsúajándékokat oszt. Nem mondja ki, kinek szánja őket: minden ajándékhoz csak egy mondatot fűz. Kié melyik?</p>
+  <div class="note"><p class="slipt">A Szövetség, ahogy a Hölgy látja</p><p><b>Aragorn</b>: kardját Völgyzugolyban kovácsolták újra. <b>Boromir</b>: Gondor fehér városából jött, messze otthonától. <b>Trufa és Pippin</b>: a két legfiatalabb hobbit, mindig együtt. <b>Legolas</b>: erdei tünde, a legjobb íjász. <b>Gimli</b>: törp, a hegyek népéből. <b>Samu</b>: Frodó kertésze. <b>Frodó</b>: a Gyűrűhordozó, Mordorba tart.</p></div>
   <div class="match">${order.map(k=>`<div class="mrow" id="w${k}"><span>${G[k]}</span><select class="sel" data-k="${k}" aria-label="${G[k].replace(/<[^>]+>/g,'')}"><option value="">– kié? –</option>${W.map((w,j)=>`<option value="${j}">${w}</option>`).join('')}</select></div>`).join('')}</div>
   <div class="row"><button class="btn" id="go">Beszállunk a csónakokba</button></div>`);
   $('#go').onclick=()=>{let ok=0,e=0;G.forEach((g,k)=>{const v=document.querySelector(`select[data-k="${k}"]`).value;if(v==='')e++;const r=v!==''&&+v===k;$('#w'+k).className='mrow '+(v===''?'':r?'ok':'no');ok+=r});
@@ -759,7 +883,7 @@ function anduin(){
   let at=P.map(()=>null),pick=null;
   frame('anduin',V.anduin,'Az Anduin, Lóriennél délebbre','Csónakok a Nagy Folyón',`
   <p class="drop">Celeborn három szürke tündecsónakot adott a Szövetségnek. A csomagok már a csónakok aljában, de még nincs eldöntve, ki melyikbe ül. Aragorn a parton áll, és sorolja:</p>
-  <div class="note"><p>„Három csónakunk van. Kettőben hárman férnek el, a harmadikban csak ketten, mert abban visszük a legtöbb csomagot.”</p><p>„Hobbit nem tud evezni: minden csónakba kell legalább egy erős evezős.”</p><p>„A Gyűrűhordozó azzal utazik, akire Gandalf rábízta, és a kertésze egy lépést sem tágít mellőle.”</p><p>„Trufa és Pippin egymás nélkül sehova sem mennek.”</p><p>„A tünde és a törp Lórien óta egy csónakban akar ülni.”</p></div>
+  <div class="note"><p>„Három csónakunk van. Kettőben hárman férnek el, a harmadikban csak ketten, mert abban visszük a legtöbb csomagot.”</p><p>„Frodó, Samu, Trufa és Pippin hobbitok, ők nem tudnak evezni. Minden csónakba kell legalább egy evezős Aragorn, Boromir, Legolas és Gimli közül.”</p><p>„Frodó velem, Aragornnal utazik, és Samu egy lépést sem tágít Frodó mellől.”</p><p>„Trufa és Pippin egymás nélkül sehova sem mennek.”</p><p>„Legolas és Gimli Lórien óta egy csónakban akar ülni.”</p></div>
   <p class="small">Koppints egy útitársra, majd egy csónakra.</p>
   <div class="chips" id="pp"></div>
   <div class="match" id="bt"></div>
@@ -771,7 +895,7 @@ function anduin(){
     if(P.filter((p,k)=>at[k]===b&&k!==pick).length>=3)return msg('Egy csónakba legfeljebb hárman férnek.','bad');at[pick]=b;pick=null;msg('');draw()};
   $('#go').onclick=()=>{if(at.includes(null))return msg('Még nem ült be mindenki.','bad');
     const grp=b=>P.map((p,k)=>at[k]===b?k:-1).filter(x=>x>=0).join();const ok=[0,1,2].map(b=>[0,1,2].some(c=>grp(b)===A.map((x,k)=>x===c?k:-1).filter(x=>x>=0).join())).every(Boolean);
-    if(ok)return win('anduin','A csónakok elsiklanak a sodrással. Napokkal később két hatalmas kőkirály magasodik a folyó fölé, felemelt kézzel: az Argonath. Mögöttük már hallani a Rauros zúgását.');
+    if(ok)return win('anduin','A csónakok elsiklanak a sodrással. Néhány nap múlva a folyó felgyorsul, és a távolban zúgók morajlanak.');
     miss('Aragorn megrázza a fejét: valaki nem a helyén ül.')};
   draw();
 }
@@ -783,11 +907,11 @@ function finalP(){
   let ord=S.order.slice(),pick=null;
   frame('final',V.final,'Amon Hen, a Látás Széke','A Szem keres',`
   <p class="drop">Boromir megpróbálta elvenni a Gyűrűt, és Frodó az ujjára húzta, hogy elmeneküljön. Most a Látás Székén ül, és messzire lát: háborút, tüzet, és egy Szemet, amely őt keresi. Egy név kell, egy kiáltás, amely egyszer már erőt adott neki a sötétben. A Vörös Könyv nyolc betűje kiadja, csak a sorrendjük kuszálódott össze.</p>
-  <div class="note"><p>„A betűket abban a rendben mondd ki, ahogy a velük járó történetek egymás után megestek, Zsákos-dombtól a Nagy Folyóig.” – F.</p></div>
+  <div class="note"><p>„A betűket abban a rendben mondd ki, ahogy az utunk a térképen vezetett: Zsákos-domb, a kandalló, Bree, Széltető, Völgyzugoly, Mória, Lórien, végül az Anduin.” – F.</p></div>
   <div class="web" id="wb"><p class="small" style="color:#c8b8a0;margin:0 0 6px">Koppints két kártyára, hogy helyet cseréljenek.</p><div class="tiles" id="tl"></div></div>
   <div class="row"><button class="btn red" id="cry">Felkiáltok!</button></div>
   <p class="small">Ha már tudjátok a nevet, be is írhatjátok:</p>${inp('A név')}`);
-  const draw=()=>{$('#tl').innerHTML=ord.map((k,i)=>`<button class="tile" data-i="${i}" aria-pressed="${pick===i}"><span class="ord">${i+1}.</span><b>${L[k].letter}</b><span>${L[k].ev}</span></button>`).join('')};draw();
+  const draw=()=>{$('#tl').innerHTML=ord.map((k,i)=>`<button class="tile" data-i="${i}" aria-pressed="${pick===i}"><span class="ord">${i+1}.</span><b>${L[k].letter}</b><span>${L[k].name}</span></button>`).join('')};draw();
   $('#tl').onclick=e=>{const b=e.target.closest('.tile');if(!b)return;const i=+b.dataset.i;if(pick===null){pick=i}else{[ord[pick],ord[i]]=[ord[i],ord[pick]];pick=null;S.order=ord.slice();save()}draw()};
   const ok=()=>{$('#wb').classList.add('blaze');S.end=Date.now();save();setTimeout(end,2300)};
   $('#cry').onclick=()=>{const w=ord.map(k=>L[k].letter).join('');if(w==='ELBERETH')return ok();miss(`„${w}!” A Szem tovább keres, egyre közelebb.`)};
@@ -838,7 +962,7 @@ const S2={
  },
  bree(){
   frame('bree',V.bree,'Bree, a fogadó egy hátsó szobája','Gandalf levelének utóirata',`
-  <p class="drop">Vándor ül veletek a kis szobában, és a fogadós végre előkeresi Gandalf levelét. A végén egy utóirat áll, amit Gandalf titkosírással írt, hogy csak az értse, akinek szól.</p>
+  <p class="drop">Vándor ül veletek a kis szobában. Gandalf levelének hátoldalán még egy utóirat áll, amit titkosírással írt, hogy csak az értse, akinek szól.</p>
   <div class="note"><p>„Ui. Hogy biztosan tudd, kiben bízhatsz: minden betűt annyi hellyel léptess vissza a huszonhat betűs latin ábécében, ahányadik betű benne az én kezdőbetűm. – G.”</p></div>
   <p style="font:600 clamp(22px,5vw,30px)/1.3 'Cinzel',serif;letter-spacing:.12em;text-align:center;margin:14px 0">H RHYK ULCL UHYZPS</p>
   <p>Mi a neve a törött kardnak?</p>${inp('A kard neve')}`,'bree2');
@@ -848,10 +972,10 @@ const S2={
  weather(){
   frame('weather',V.weather,'Széltető, a rom tetején, napnyugtakor','Gandalf jele a kövön',`
   <p class="drop">Mielőtt a Lovasok ideértek, Vándor a rom tetején egy lapos kőre bukkant. Friss karcolás van rajta, tündebetűkkel. „Gandalf keze” – mondja. „Üzent nekünk.”</p>
-  <div class="note"><p>„A tündék nem betűket írnak, hanem hangokat: a jel íve megmutatja, hol formálod a hangot, a szára pedig azt, hogyan. Lefelé nyúló szár: zárt hang. Keresztvonás rajta: zöngés. Rövid szár: orrhang. Felfelé nyúló szár: súrlódó hang. A három pont A hangot jelent, amely a jel előtt hangzik el.”</p></div>
-  <div class="cave" style="padding:18px 10px"><div class="insc" style="filter:none;gap:6px">${tg('H',0,'#e8dcc0')}${tg('T',1,'#e8dcc0')}<span style="width:26px"></span>${tg('N',0,'#e8dcc0')}${tg('P',1,'#e8dcc0')}</div></div>
-  <p class="lbl">Bilbó kulcsa a tündeírásról</p>
-  <div class="key">${['T','D','P','M','F','V','K'].map(c=>`<div>${tg(c,0,'#2b1d10')}${c}</div>`).join('')}</div>
+  <div class="note"><p>„Tündebetűk. A kandallónál megfejtett kulcs segít elolvasni őket. A két szót egy kis üres hely választja el.”</p></div>
+  <div class="cave" style="padding:18px 10px"><div class="insc" style="filter:none;gap:6px">${['H','A','T'].map(c=>tg(c,0,'#e8dcc0')).join('')}<span style="width:26px"></span>${['N','A','P'].map(c=>tg(c,0,'#e8dcc0')).join('')}</div></div>
+  
+  ${tgTable()}
   <p>Mit üzent Gandalf? (két szó)</p>${inp('Gandalf üzenete')}`,'weather2');
   $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if([3144569501,415716884].includes(h))return winFinal('weather','„Hat napja járt itt, és már akkor üldözték” – mondja Vándor. A domb lábánál fekete alakok mozdulnak. Nincs idő tovább maradni.');
    ($('#in').value.trim()?miss('Vándor megrázza a fejét: „Olvasd újra a jeleket.”'):msg('Írjátok be az üzenetet.','bad'))};
@@ -879,7 +1003,7 @@ const S2={
   frame('moria',V.moria,'Mória, a Mazarbul-terem','A Mazarbul-könyv utolsó lapja',`
   <p class="drop">A sír mellett heverő könyv utolsó lapja szinte olvashatatlan. Gimli rúnákat lát rajta, de a lap széle leszakadt, és a kulcsnak csak egy része maradt meg. A sír oldalán viszont ott áll egy ismerős név.</p>
   <p class="lbl">A sír oldalán: Durin népe</p><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">${runeWord('DURIN','#29231F')}<b>DURIN</b></div>
-  <p class="lbl">A lapszéli kulcs töredéke</p><div class="key" style="grid-template-columns:repeat(3,64px)">${['E','M','T'].map(c=>`<div>${runeWord(c,'#29231F')}${c}</div>`).join('')}</div>
+  <p class="lbl">A lapszéli kulcs töredéke</p><div class="key" style="grid-template-columns:repeat(4,64px)">${['E','L','M','T'].map(c=>`<div>${runeWord(c,'#29231F')}${c}</div>`).join('')}</div>
   <p class="lbl">Az utolsó sor</p><div class="cave" style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:18px 12px">${W.map(w=>runeWord(w,'#e8dcc0')).join('')}</div>
   <p>Mi áll az utolsó sorban?</p>${inp('Az utolsó sor')}`,'moria2');
   $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if(h===3397835773)return winFinal('moria','„Nem tudunk kimenni.” Gimli lehajtja a fejét. A mélyből újra szól a dob: dum, dum. Gandalf becsukja a könyvet. „Fussatok!”');
@@ -888,22 +1012,21 @@ const S2={
  lorien(){
   frame('lorien',V.lorien,'Lothlórien, Galadriel kertje','A Hölgy tükre',`
   <p class="drop">Este a Hölgy egy ezüsttálhoz vezeti Frodót és Samut. A víz tükrében betűk úsznak, de minden fordítva látszik bennük, ahogy a tükörben szokás.</p>
-  <div class="note" style="text-align:center"><div style="transform:scaleX(-1);font-size:19px;line-height:1.7">Ezüst a kérge, arany a lombja.<br>Ősszel nem hullik le a levele,<br>csak tavasszal, amikor új rügy fakad.<br>A Hölgy háza az ágai közt áll.<br>Mi a neve ennek a fának?</div></div>
-  <p class="small">Lórien tündéi a fáik közt élnek: a mallorn-fák ágai közt állnak a házaik.</p>
+  <div class="note" style="text-align:center"><div style="transform:scaleX(-1);font-size:19px;line-height:1.7">Ezüst a kérge, arany a lombja.<br>Ősszel nem hullik le a levele,<br>csak tavasszal, amikor új rügy fakad.<br>A Hölgy háza az ágai közt áll,<br>a tündék mallornnak nevezik.<br>Mi a neve ennek a fának?</div></div>
   ${inp('A fa neve')}`,'lorien2');
-  $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if([3428235852,1431271533,1128141558].includes(h))return winFinal('lorien','A víz elsimul. „A mallorn csak itt nő, Középföldén sehol máshol” – mondja a Hölgy. Samu a zsebébe gondol, ahol a kis szürke doboz lapul.');
+  $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if([3428235852,1431271533,1128141558].includes(h))return winFinal('lorien','A víz elsimul. „A mallorn csak itt nő, Középföldén sehol máshol” – mondja a Hölgy. „Holnap reggel indultok. De előbb hallgassátok meg a búcsúdalunkat.”');
    ($('#in').value.trim()?miss('A tükör vize megremeg, a betűk elmosódnak.'):msg('Írjátok be a fa nevét.','bad'))};
  },
  anduin(){
   const O=['bal','közép','jobb'],A=['2','0','2','1'];
   frame('anduin',V.anduin,'Az Anduin, a Sarn Gebir zúgói felett','A zúgók',`
   <p class="drop">A folyó felgyorsul, előttetek négy zúgó következik egymás után. Mindegyiknél három ágra szakad a víz: balra, középre és jobbra. Aragorn a csónak orrában áll, és a kőzátonyokat figyeli.</p>
-  <div class="note"><p>„Az első és a harmadik zúgónál a középső ágat sziklák zárják el.”</p><p>„A második zúgónál a jobb ág örvénybe visz.”</p><p>„Az utolsó zúgónál se balra, se jobbra nem mehetünk: ott kidőlt fák és sziklák vannak.”</p><p>„Két egymást követő zúgón sosem mehetünk ugyanazon az ágon, mert a sodrás kivet a partra.”</p><p>„A bal ágon csak egyszer mehetünk át, a jobb ágon legalább kétszer.”</p></div>
+  <div class="note"><p>„Az első és a harmadik zúgónál a középső ágat sziklák zárják el.”</p><p>„A második zúgónál a jobb ág örvénybe visz.”</p><p>„Az utolsó zúgónál se balra, se jobbra nem mehetünk: ott kidőlt fák és sziklák vannak.”</p><p>„Két egymást követő zúgón sosem mehetünk ugyanazon az ágon, mert a sodrás kivet a partra.”</p><p>„A bal ágon pontosan egyszer mehetünk át, a jobb ágon legalább kétszer.”</p></div>
   <div class="match">${[0,1,2,3].map(i=>`<div class="mrow" id="z${i}"><span><b>${i+1}. zúgó</b></span><select class="sel" data-k="${i}" aria-label="${i+1}. zúgó"><option value="">– melyik ág? –</option>${O.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></div>`).join('')}</div>
   <div class="row"><button class="btn" id="gk">Nekivágunk</button></div>`,'anduin2');
   $('#gk').onclick=()=>{let ok=0,e=0;[0,1,2,3].forEach(i=>{const v=document.querySelector(`select[data-k="${i}"]`).value;if(v==='')e++;const g=v===A[i];$('#z'+i).className='mrow '+(v===''?'':g?'ok':'no');ok+=g});
    if(e)return msg('Mind a négy zúgóhoz válasszatok ágat.','bad');if(ok<4)return miss('A csónak megbillen, Aragorn visszafordít. Gondoljátok át újra.');
-   winFinal('anduin','A csónakok épen siklanak ki az utolsó zúgó alól. Előttetek a Rauros zúgása, a parton pedig Amon Hen erdős lejtője.')};
+   winFinal('anduin','Aragorn bólint: „Ez az út. Most pedig evezzetek, ahogy csak bírtok!”')};
  }
 };
 function win(k,text){
@@ -912,6 +1035,484 @@ function win(k,text){
   const w=document.createElement('div');w.className='won';w.innerHTML=`<p style="margin:0 0 10px">${text}</p><p class="small" style="margin:0 0 12px">Az első fejtörő megvan. A betűhöz még egy vár rátok ezen a helyszínen.</p><button class="btn red" id="go2">Tovább a második fejtörőhöz</button>`;
   const hz=$('#hz');hz.innerHTML='';hz.appendChild(w);$('#go2').onclick=()=>S2[k]();msg('');w.scrollIntoView({behavior:'smooth',block:'center'});
 }
+
+/* ================= ÚJ, VÁLTOZATOS FEJTÖRŐK (a logikai táblák helyett) ================= */
+const AX=()=>{try{if(!window.__ac)window.__ac=new (window.AudioContext||window.webkitAudioContext)();if(__ac.state==='suspended')__ac.resume();return __ac}catch(e){return null}};
+function tone(f,dur,type,vol){const a=AX();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type||'triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.22,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+(dur||.6));o.connect(g).connect(a.destination);o.start(t);o.stop(t+(dur||.6)+.05)}
+function pluck(f){tone(f,1.6,'triangle',.24);tone(f*2,.7,'sine',.06)}
+
+/* ---------- Zsákos-domb 2: Bilbó elhagyott holmijai (tárgykeresés a festményen) ---------- */
+const HO=[
+ ['pipa','a pipája',86.5,79,'<path d="M4 9 H18 Q22 9 22 13 Q22 20 16 20 Q11 20 11 13 V12 H4Z" fill="#5a3a1e"/><path d="M18 9 Q26 4 34 6" stroke="#3a2412" stroke-width="2.4" fill="none" stroke-linecap="round"/>'],
+ ['kulcs','a kapukulcs',16.5,56,'<circle cx="8" cy="12" r="6" fill="none" stroke="#6a4a18" stroke-width="2.6"/><path d="M14 12 H32 M26 12 V18 M30 12 V17" stroke="#6a4a18" stroke-width="2.6" fill="none" stroke-linecap="round"/>'],
+ ['level','a búcsúlevél',65.5,80,'<path d="M3 5 H31 V21 H3Z" fill="#efe2c2" stroke="#5a4020" stroke-width="1.4"/><path d="M3 5 L17 15 L31 5" fill="none" stroke="#5a4020" stroke-width="1.4"/><circle cx="17" cy="15" r="3" fill="#9b2a1a"/>'],
+ ['terkep','a Magányos Hegy térképe',38.5,42,'<path d="M4 6 Q18 2 30 6 V20 Q18 16 4 20Z" fill="#e2cf9e" stroke="#5a4020" stroke-width="1.3"/><path d="M10 16 L15 9 L19 14 L22 10 L26 16" fill="none" stroke="#5a4020" stroke-width="1.3"/><circle cx="4" cy="13" r="2.4" fill="#8a6a3a"/><circle cx="30" cy="13" r="2.4" fill="#8a6a3a"/>'],
+ ['konyv','az emlékiratai',9,82,'<path d="M5 4 H27 V22 H5Z" fill="#8f2a1c" stroke="#3a1608" stroke-width="1.4"/><path d="M9 4 V22" stroke="#c9a24a" stroke-width="1.4"/><path d="M13 10 H23 M13 14 H21" stroke="#c9a24a" stroke-width="1.2"/>']
+];
+S2.party=function(){
+  const got=new Set();let wrong=0;
+  frame('party',V.party,'Zsákos-domb, a buli éjszakáján','Bilbó elhagyott holmijai',`
+  <p class="drop">Az ajándékok a helyükre kerültek. A vendégek még a sátor körül nevetgélnek, de Lobélia már a kertkapunál szimatol: ha valami érdekeset talál, elviszi. Frodónak gyorsabbnak kell lennie. Bilbó öt dolgot hagyott szanaszét a kertben, és ezeket senki más kezébe nem adhatja.</p>
+  <div class="note slip"><p class="slipt">Bilbó cetlije</p><p>„Frodó, szedd össze, amit elszórtam, mielőtt Lobélia megtalálja: a pipámat, a kapukulcsot, a búcsúlevelemet, a Magányos Hegy térképét és az emlékirataimat. Ne keresd a házban, kint vannak a kertben, a fák és a kerítések között. – B.”</p></div>
+  <p class="lbl">Keressétek a képen, és koppintsatok rájuk! Telefonon oldalra is húzhatjátok a képet.</p>
+  <div class="huntw"><div class="hunt" id="hunt"><img src="kepek/party.jpg" alt="Bilbó kertje a buli estéjén" draggable="false">${HO.map(([k,n,x,y,s])=>`<button class="hobj" data-k="${k}" style="left:${x}%;top:${y}%" aria-label="${n}"><svg viewBox="0 0 36 26" aria-hidden="true">${s}</svg></button>`).join('')}</div></div>
+  <div class="hlist" id="hl2">${HO.map(([k,n])=>`<span id="h_${k}">☐ ${n}</span>`).join('')}</div>`,'party2');
+  $('#hunt').onclick=e=>{const b=e.target.closest('.hobj');
+    if(!b){wrong++;if(wrong%3===0)return miss('Frodó össze-vissza kapkod a kertben, Lobélia gyanakodva közelebb jön.');return msg('Ott nincs semmi.','')}
+    const k=b.dataset.k;if(got.has(k))return;got.add(k);b.classList.add('found');$('#h_'+k).textContent='☑ '+HO.find(h=>h[0]===k)[1];$('#h_'+k).classList.add('ok');
+    msg(`Megvan: ${HO.find(h=>h[0]===k)[1]}. (${got.size}/5)`,'ok');
+    if(got.size===5)winFinal('party','Frodó épp az utolsót dugja a zsebébe, amikor Lobélia benyit a kertkapun, és csak egy üres padot talál. Bilbó holmijai biztonságban vannak.')};
+};
+
+/* ---------- Bree: Gandalf széttépett levele (kirakó) ---------- */
+const LTR=['Az Úton ne bízz senkiben, csak benne.','Rongyos köpenyt visel, de nem koldus.','A vadonból jön, a Lovasokat ismeri.','Gondold bárki bárminek: hű barát.','Orvosolni is tud, gyógyír van nála.','Régi kardja kettétört, de nem dobta el.','Nevét kérdezed? A sorok eleje elárulja.'];
+function breeJig(){
+  const N=3,W=360/N;let pos=[4,8,0,6,2,5,1,7,3],rot=[1,0,2,3,0,1,2,0,3],sel=null,done=false;
+  frame('bree',V.bree,'Bree, a Pajkos Póni fogadó, egy esős este','Gandalf széttépett levele',`
+  <p class="drop">Gandalf késve küldött levele csak a fogadós zsebéből kerül elő, de a fogadós a nagy sietségben kilenc darabra tépte, amikor előrángatta. A söntésben öt csuklyás idegen ül. Egyikükről Gandalf azt írta, hogy megbízhattok benne. De melyikről?</p>
+  <p class="lbl">Rakjátok össze a levelet! Koppintsatok egy darabra, majd egy másikra: helyet cserélnek. A kijelölt darabot a ↻ gombbal forgathatjátok.</p>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="ltr"><rect width="360" height="360" fill="#f1e3c0"/><rect x="6" y="6" width="348" height="348" fill="none" stroke="#b88a42" stroke-width="1.5"/>
+   <text x="180" y="38" text-anchor="middle" font-family="Cinzel,serif" font-size="17" fill="#5a3a1e">Frodónak, Bree-ben</text>
+   ${LTR.map((l,i)=>`<text x="22" y="${80+i*38}" font-family="'Noto Serif',Georgia,serif" font-size="13.6" fill="#29231F"><tspan font-family="Cinzel,serif" font-size="20" font-weight="700" fill="#9b2a1a">${l[0]}</tspan>${l.slice(1)}</text>`).join('')}
+   ${rune('G',314,318,'#5a3a1e',2.2)}<circle cx="60" cy="330" r="11" fill="#9b2a1a" opacity=".85"/></g></defs></svg>
+  <div class="jig" id="jig"></div>
+  <div class="row" style="justify-content:center"><button class="btn" id="jrot" disabled>↻ Forgasd a kijelölt darabot</button></div>
+  <div id="p2"></div>`,'breeJ');
+  const draw=()=>{$('#jrot').disabled=sel===null||done;$('#jig').innerHTML=pos.map((p,s)=>`<button class="jp${sel===s?' sel':''}" data-s="${s}" aria-label="Levéldarab"><svg viewBox="${(p%N)*W} ${Math.floor(p/N)*W} ${W} ${W}" style="transform:rotate(${rot[p]*90}deg)"><use href="#ltr"/></svg></button>`).join('')};
+  draw();
+  $('#jig').onclick=e=>{const b=e.target.closest('.jp');if(!b||done)return;const s=+b.dataset.s;
+    if(sel===null)sel=s;else if(sel===s)sel=null;else{[pos[sel],pos[s]]=[pos[s],pos[sel]];sel=null}
+    draw();chk()};
+  $('#jrot').onclick=()=>{if(sel===null||done)return;rot[pos[sel]]=(rot[pos[sel]]+1)%4;draw();chk()};
+  const chk=()=>{if(pos.every((p,i)=>p===i)&&rot.every(r=>r===0)){done=true;$('#jig').classList.add('whole');
+      sel=null;draw();msg('A levél egész! Gandalf szerint Bree-ben egy barát vár rátok. Vándornak hívják, de nem ez az igazi neve.','ok');
+      $('#p2').innerHTML='<p>Mi Vándor igazi neve?</p>'+inp('Vándor igazi neve','n');
+      $('#n').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#ni').value));if(h===3834359155||h===3230166004)return win('bree','Most már tudjátok, kiben bízhattok. De az öt csuklyás idegen közül melyik ő? Gandalf levele szerint egy kettétört kardot hord magánál.');($('#ni').value.trim()?miss('A levél mást mond. Olvassátok el figyelmesen, főleg a sorok elejét.'):msg('Írjátok be a nevét.','bad'))}}};
+}
+
+/* ---------- Völgyzugoly 1: Bilbó találós kérdései ---------- */
+function councilRid(){
+  const R=[['Fut, de lába sosincs,<br>zúg, de szája sincs,<br>ágyban fekszik éjjel-nappal,<br>mégsem alszik, csak rohan.',[1112814482,2240971695,2911999838,82628430]],
+           ['Minél több van belőlem,<br>annál kevesebbet látsz.<br>Ha gyertyát gyújtasz, elfutok,<br>s a sarokban meglapulok.',[2823026201,56639200]],
+           ['Olyan törékeny vagyok,<br>hogy ha kimondod a nevem,<br>már el is törtél.',[2359638688]]];
+  frame('council',V.council,'Völgyzugoly, egy őszi reggelen','Bilbó találós kérdései',`
+  <p class="drop">A kilenc társ kiválasztva. Bilbó a teraszon üldögél, és ravaszul mosolyog. „Régi hobbitszokás, hogy aki hosszú útra indul, annak előbb ki kell állnia a találós kérdéseket. Ha mindhármat megfejtitek, elengedlek titeket a társaitokkal együtt.”</p>
+  ${R.map(([q],i)=>`<div class="note riddle"><p class="rq"><b>${['Első','Második','Harmadik'][i]} kérdés</b>${q}</p><input class="rin" id="r${i}" autocomplete="off" placeholder="Mi az?" aria-label="${i+1}. találós kérdés megfejtése"></div>`).join('')}
+  <div class="row"><button class="btn" id="gk">Kimondjuk Bilbónak</button></div>`,'councilR');
+  $('#gk').onclick=()=>{let ok=0,e=0;R.forEach(([,a],i)=>{const v=$('#r'+i).value;if(!v.trim()){e++;$('#r'+i).className='rin';return}const g=a.includes(hash(norm(v)))||a.includes(hash(norm(v.replace(/^\s*az?\s+/i,''))));$('#r'+i).className='rin '+(g?'ok':'no');ok+=g});
+    if(e)return msg('Mindhárom kérdésre feleljetek.','bad');if(ok<3)return miss(`Bilbó kuncog: „${ok} jó válasz a háromból.”`);
+    win('council','Bilbó tapsol. „Hát ez gyorsabban ment, mint nekem a barlangban! Mehettek. De előbb nézzetek be Elrond kovácsműhelyébe: ott egy régi kardot raknak össze.”')};
+}
+
+/* ---------- Völgyzugoly 2: Narsil újrakovácsolása (forgatós kirakó) ---------- */
+S2.council=function(){
+  const n=6;let r=[2,1,3,3,0,2];const LB=['markolat','penge','penge','penge','penge','hegy'];
+  const seg=i=>{let d='';
+    if(i===0)d=`<rect x="20" y="25" width="22" height="10" rx="3" fill="url(#nsG)"/>${[23,27,31,35,39].map(x=>`<path d="M${x} 25 l3 10" stroke="#2a1608" stroke-width="1.2"/>`).join('')}
+      <circle cx="11" cy="30" r="8" fill="url(#nsO)" stroke="#6a4a10" stroke-width="1"/><circle cx="11" cy="30" r="3.4" fill="#b81e1e"/><circle cx="10" cy="29" r="1.1" fill="#ffd0c0"/>
+      <path d="M44 14 Q48 30 44 46 L50 46 Q53 30 50 14 Z" fill="url(#nsO)" stroke="#6a4a10" stroke-width="1"/><circle cx="47" cy="14" r="2.6" fill="#e8c060"/><circle cx="47" cy="46" r="2.6" fill="#e8c060"/>
+      <path d="M50 22 L60 22 L57 26 L60 30 L56 34 L60 38 L50 38 Z" fill="url(#nsS)" stroke="#5a6670" stroke-width=".6"/><path d="M50 25.5 H58" stroke="#4a5660" stroke-width="1.6"/>`;
+    else if(i===5)d=`<path d="M3 21 L0 25 L4 28 L1 32 L4 36 L2 39 L34 39 L58 30 L34 21 Z" fill="url(#nsS)" stroke="#5a6670" stroke-width=".6"/><path d="M2 25.5 H32" stroke="#4a5660" stroke-width="1.6"/><path d="M3 38 L34 38 L56 30" stroke="#ffffff" stroke-width=".8" fill="none" opacity=".8"/>`;
+    else{const rn=['M10 30 l3 -5 l3 5','M12 24 v6 m-3 -3 h6','M10 25 l6 5 m0 -5 l-6 5','M13 24 v6 m0 -3 l3 -3'];
+      d=`<path d="M3 21 L0 25 L4 28 L1 32 L4 36 L2 39 L58 39 L60 35 L57 31 L60 27 L57 24 L59 21 Z" fill="url(#nsS)" stroke="#5a6670" stroke-width=".6"/>
+      <path d="M2 25.5 H58" stroke="#4a5660" stroke-width="1.6"/><path d="M2 38 H58" stroke="#ffffff" stroke-width=".8" opacity=".8"/>
+      <g stroke="#c9963a" stroke-width="1.1" fill="none" stroke-linecap="round" transform="translate(${8+i*4} 4)">${rn[(i-1)%4]}<path d="${rn[i%4]}" transform="translate(16 0)"/></g><circle cx="${44-i*3}" cy="31.5" r="1.6" fill="#b8321e"/>`}
+    return d};
+  const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="nsS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fb"/><stop offset=".35" stop-color="#c3ccd4"/><stop offset=".5" stop-color="#8d99a4"/><stop offset=".62" stop-color="#b4bec6"/><stop offset="1" stop-color="#e9eef1"/></linearGradient>
+    <linearGradient id="nsO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a0"/><stop offset=".5" stop-color="#c9963a"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+    <linearGradient id="nsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4426"/><stop offset=".5" stop-color="#3a2212"/><stop offset="1" stop-color="#5a381e"/></linearGradient></defs></svg>`;
+  frame('council',V.council,'Völgyzugoly, Elrond kovácsműhelye','Narsil újrakovácsolása',`
+  <p class="drop">Indulás előtt Elrond kovácsai elé teszik Elendil kardjának szilánkjait. „A kard, amely megtört, újra egész lesz” – mondja Aragorn. A szilánkok azonban makacsok: összekovácsolva ha egyet megfordítasz, a mellette lévő is vele mozdul.</p>
+  <div class="note"><p>Koppintsatok egy szilánkra: az negyedfordulatot fordul, és vele együtt fordul a tőle jobbra lévő szilánk is. A kard akkor lesz egész, ha minden szilánk vízszintesen fekszik, a vörös rúnapontok és a vájat a penge felső szélén.</p></div>
+  ${DEFS}<div class="anvil" id="anv">${[...Array(n)].map((_,i)=>`<button class="shard" data-i="${i}" aria-label="${i+1}. szilánk (${LB[i]})"><svg viewBox="0 0 60 60" style="transform:rotate(${r[i]*90}deg)">${seg(i)}</svg></button>`).join('')}</div>`,'council2');
+  let tries=0;
+  $('#anv').onclick=e=>{const b=e.target.closest('.shard');if(!b||$('#anv').classList.contains('whole'))return;const i=+b.dataset.i;tries++;
+    [i,i+1].forEach(j=>{if(j<n){r[j]=(r[j]+1)%4;document.querySelector(`.shard[data-i="${j}"] svg`).style.transform=`rotate(${r[j]*90}deg)`}});tone(880+i*60,.25,'square',.04);
+    if(r.every(x=>x===0)){$('#anv').classList.add('whole');tone(1318,1.4,'sine',.15);
+      winFinal('council','A penge kéken felvillan. Andúril, a Nyugat Lángja, újra egész. Aragorn felemeli, és most már tudjátok, ki fogja vezetni a Szövetséget.')}};
+};
+
+/* ---------- Mória 1: a sötét terem (fáklyafény) ---------- */
+function moriaDark(){
+  const MK=[['K',1,14.5,34],['E',2,37.5,58],['L',3,77,26],['E',4,90.5,58],['T',5,57,77]];
+  frame('moria',V.moria,'Mória, a Mazarbul-terem','Sötétben',`
+  <p class="drop">Gandalf botjának fénye kialszik. Koromsötét van, a mélyből dobszó hallatszik: dum, dum. Gimli suttog: „Durin népe a kijárat irányát mindig a terem falaiba véste, kis rúnákkal. A rúna melletti pontok mutatják, milyen sorrendben kell olvasni őket.”</p>
+  <p class="lbl">Húzzátok az ujjatokat (vagy az egeret) a sötét képen: a fáklya fénye ott világít.</p>
+  <div class="dark" id="dk"><img src="kepek/moria.jpg" alt="" draggable="false">${MK.map(([c,d,x,y])=>`<svg class="mk" viewBox="0 0 34 34" style="left:${x}%;top:${y}%" aria-hidden="true">${rune(c,2,2,'#e8c878',2.4)}${[...Array(d)].map((_,i)=>`<circle cx="27" cy="${5+i*6}" r="1.9" fill="#e8c878"/>`).join('')}</svg>`).join('')}<div class="torch" id="tch"></div></div>
+  <p class="lbl">Gimli rúnakulcsa</p>
+  <div class="key" style="grid-template-columns:repeat(auto-fill,minmax(52px,1fr))">${['A','D','E','G','I','K','L','O','S','T','U'].map(c=>`<div>${runeWord(c,'#29231F')}${c}</div>`).join('')}</div>
+  <p>Merre van a kijárat?</p>${inp('Az irány')}`,'moriaD');
+  const dk=$('#dk'),t=$('#tch');
+  const mv=e=>{const r=dk.getBoundingClientRect(),p=e.touches?e.touches[0]:e;t.style.setProperty('--x',(p.clientX-r.left)+'px');t.style.setProperty('--y',(p.clientY-r.top)+'px')};
+  dk.addEventListener('pointermove',mv);dk.addEventListener('pointerdown',mv);dk.addEventListener('touchmove',e=>{mv(e);e.preventDefault()},{passive:false});
+  $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if(h===2029553618||h===1652752415)return win('moria','„Kelet! A Hídon át, a Hajnalkapuhoz!” Gandalf botja újra felizzik, és a Szövetség rohanni kezd a sötét csarnokokon át, kelet felé, a napfény felé.');
+    ($('#in').value.trim()?miss('Gimli megrázza a fejét: „Nem erre. Olvassátok újra a rúnákat, a pontok sorrendjében.”'):msg('Írjátok be az irányt.','bad'))};
+}
+
+/* ---------- Lórien 1: a tündehárfa ---------- */
+function lorienHarp(){
+  const F=[293.7,349.2,392,440,523.3,587.3,698.5],M=[3,4,5,4,2,1,2,0];let pos=0;
+  const lines=7,nh=14;
+  frame('lorien',V.lorien,'Lothlórien, a búcsú napján','A Hölgy dala',`
+  <p class="drop">Elérkezett a búcsú reggele. Mielőtt a Hölgy átadná az ajándékait, egy tündehárfát nyújt Frodó felé. „Ha el tudjátok játszani a búcsúdalunkat, a fák emlékezni fognak rátok.” A dal kottáját egy mallornlevélre írták.</p>
+  <div class="note"><p>A tündék kottájában hét vonal van. A legalsó vonal a leghosszabb húr, a legfelső a legrövidebb. A levelek balról jobbra követik egymást. A hárfán a leghosszabb húr van bal oldalon.</p></div>
+  <div class="score" aria-label="A dal kottája"><svg viewBox="0 0 ${40+M.length*36} ${lines*nh+20}">${[...Array(lines)].map((_,i)=>`<path d="M10 ${10+i*nh}H${30+M.length*36}" stroke="#8a7a50" stroke-width="1"/>`).join('')}${M.map((m,i)=>`<g transform="translate(${30+i*36} ${10+(lines-1-m)*nh}) rotate(-30)"><ellipse rx="9" ry="5" fill="#b8862c" stroke="#6a5020" stroke-width="1"/><path d="M-9 0H9" stroke="#6a5020" stroke-width=".8"/></g>`).join('')}</svg></div>
+  <div class="harp" id="hp">${F.map((f,i)=>`<button class="hstr" data-i="${i}" aria-label="${i+1}. húr" style="--h:${96-i*9}%"><i></i></button>`).join('')}</div>
+  <p class="small" style="text-align:center" id="hpp">Eddig eltalált hangok: 0 / ${M.length}</p>`,'lorienH');
+  $('#hp').onclick=e=>{const b=e.target.closest('.hstr');if(!b||pos>=M.length)return;const i=+b.dataset.i;pluck(F[i]);b.classList.remove('vib');void b.offsetWidth;b.classList.add('vib');
+    if(i!==M[pos]){pos=0;$('#hpp').textContent=`Eddig eltalált hangok: 0 / ${M.length}`;return miss('A hang hamisan cseng, a levelek megrezzennek. Kezdjétek elölről.')}
+    pos++;$('#hpp').textContent=`Eddig eltalált hangok: ${pos} / ${M.length}`;msg('');
+    if(pos===M.length)setTimeout(()=>win('lorien','A dal utolsó hangja elhal a fák között. A Hölgy elmosolyodik, és a folyópartra hívja a Szövetséget: ott várnak rájuk a búcsúajándékok.'),400)};
+}
+
+/* ---------- Anduin 1: útvonal a térképen ---------- */
+function anduinMap(){
+  const ST=[
+    {o:[['A','M 150 30 C 220 60 230 130 160 176','keleti part mentén',314,96,'end'],['B','M 150 30 C 80 60 90 130 160 176','nyugati part mentén',6,96,'start']]},
+    {o:[['C','M 160 176 C 208 200 208 262 160 292','bal ág',206,236,'start'],['D','M 160 176 C 112 200 112 262 160 292','jobb ág',114,236,'end']]},
+    {o:[['E','M 160 292 L 160 410','zúgókon át',160,318,'middle'],['F','M 160 292 C 76 312 76 384 160 410','nyugati ösvény',6,372,'start'],['G','M 160 292 C 244 312 244 384 160 410','keleti ösvény',314,372,'end']]}];
+  const ok=['B','D','F'],ch=[null,null,null];
+  const base=`<path d="M150 20 C 160 60 160 120 160 170 C 160 200 160 280 160 300 C 160 360 160 400 160 470" stroke="#a8c4d8" stroke-width="56" fill="none" stroke-linecap="round" opacity=".55"/>
+   <path d="M160 410 L160 462" stroke="#9b2a1a" stroke-width="3" stroke-dasharray="5 5"/>
+   <ellipse cx="160" cy="234" rx="22" ry="34" fill="#c8b880" stroke="#6a5a30"/><text x="160" y="236" text-anchor="middle" font-size="9" fill="#4a3a20">sziget</text>
+   <g fill="#3a2a18" font-family="'Noto Serif',Georgia,serif" font-size="10"><text x="150" y="14" text-anchor="middle" font-family="Cinzel,serif" font-size="12">Lórien</text><text x="160" y="482" text-anchor="middle" font-family="Cinzel,serif" font-size="12">Amon Hen ▸ Argonath</text>
+   <text x="314" y="160" text-anchor="end" fill="#6a4a30" font-style="italic">Barna-földek</text><text x="6" y="160" fill="#4a6a30" font-style="italic">Rohan földje</text>
+   <text x="314" y="452" text-anchor="end" fill="#6a4a30" font-style="italic">Emyn Muil</text></g>
+   <g transform="translate(286 40)"><circle r="16" fill="none" stroke="#6a5a30"/><path d="M0 -14 L4 0 L0 14 L-4 0Z" fill="#9b2a1a"/><text y="-19" text-anchor="middle" font-size="10" font-family="Cinzel,serif" fill="#3a2a18">É</text><text x="21" y="4" font-size="9" fill="#3a2a18">K</text><text x="-27" y="4" font-size="9" fill="#3a2a18">Ny</text></g>
+   <g stroke="#5a4a3a" fill="#8a7a6a">${[[166,336],[154,352],[170,366]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>`;
+  frame('anduin',V.anduin,'Az Anduin, Lóriennél délebbre','A folyami út',`
+  <p class="drop">Celeborn három szürke tündecsónakot ad a Szövetségnek, és egy térképet terít eléjük. „Délnek tartotok, lefelé a Nagy Folyón. Három helyen kell döntenetek, merre mentek tovább. Figyeljetek a szavaimra, mert a folyó nem bocsát meg.”</p>
+  <div class="note"><p>„A Barna-földeken, a keleti parton, orkok lesnek. Ne közelítsetek oda.”</p><p>„A szigetnél a keleti ágban zátonyok rejlenek a víz alatt.”</p><p>„A folyami nép az ágakat úgy nevezi, ahogy a lefelé haladó csónakból látszanak.”</p><p>„A Sarn Gebir zúgóin csónak nem jut át épen. Kerüljétek meg gyalog, a csónakokat a vállatokon vive.”</p></div>
+  <p class="lbl">Koppintsatok a térképen az útvonal egyes szakaszaira, mindhárom helyen egyet választva.</p>
+  <div class="rmap"><svg viewBox="0 0 320 490" id="rm">${base}${ST.map((s,si)=>s.o.map(([k,d,l,lx,ly,an])=>`<g class="rseg" data-s="${si}" data-k="${k}" role="button" aria-label="${l}"><path d="${d}" class="rhit2"/><path d="${d}" class="rline"/><text x="${lx}" y="${ly}" text-anchor="${an}">${l}</text></g>`).join('')).join('')}</svg></div>
+  <div class="row"><button class="btn" id="gk">Ezen az úton indulunk</button></div>`);
+  const draw=()=>document.querySelectorAll('.rseg').forEach(g=>g.classList.toggle('on',ch[+g.dataset.s]===g.dataset.k));
+  $('#rm').onclick=e=>{const g=e.target.closest('.rseg');if(!g)return;ch[+g.dataset.s]=g.dataset.k;draw();msg('')};
+  $('#gk').onclick=()=>{if(ch.includes(null))return msg('Mindhárom helyen válasszatok utat.','bad');const n=ch.filter((c,i)=>c===ok[i]).length;
+    if(n<3)return miss(`Celeborn a fejét rázza: „Ezen az úton nem érnétek célba.” ${n} szakasz jó a háromból.`);
+    win('anduin','Celeborn bólint. „Jól figyeltetek.” A Szövetség beszáll a csónakokba: Aragorn, Frodó és Samu az elsőbe, Boromir, Trufa és Pippin a másodikba, Legolas és Gimli a harmadikba.')};
+}
+
+/* ---------- Anduin 2: a zúgók (kormányzós ügyességi játék) ---------- */
+const OLD_RAPIDS=S2.anduin;
+S2.anduin=function(){
+  frame('anduin',V.anduin,'Az Anduin, a Sarn Gebir zúgói felett','A zúgók',`
+  <p class="drop">Az útvonal megvan, de a sodrás erősebb, mint gondoltátok. A csónakok nekilódulnak a zúgóknak, és nincs idő kikötni: Aragorn a csónak orrából kiáltja, merre kell kormányozni. A ti kezetekben van az evező.</p>
+  <div class="note"><p>Kerüljétek ki a sziklákat a ◀ és ▶ gombbal, a nyilakkal vagy az ujjatok oldalra húzásával. Minden ütközés +1 perc. Ha a csónak végigér a zúgókon, megmenekültetek.</p></div>
+  <div class="riverw"><canvas id="rv" width="300" height="420"></canvas><div class="rbar"><i id="rprog"></i></div></div>
+  <div class="row" style="justify-content:center;gap:12px"><button class="btn" id="bl" aria-label="Balra">◀</button><button class="btn red" id="rgo">Indulás!</button><button class="btn" id="br" aria-label="Jobbra">▶</button></div>`,'anduinS');
+  const cv=$('#rv'),x=cv.getContext('2d'),W=300,H=420,LX=[60,150,240];
+  const P=[[0,1],[2,0],[2,0],[1,1],[2,2],[1,0],[0,1],[2,0],[2,1],[0,0],[0,2],[2,1],[2,0],[0,2],[1,0],[1,0],[2,0],[1,2],[1,1],[2,1],[0,0],[0,2],[2,2],[2,2],[1,2],[2,0],[2,2],[0,0],[2,0],[1,2]];
+  let lane=1,bx=150,rocks=[],t0=0,last=0,run=false,dist=0,inv=0,next=0,pi=0,hits=0,raf=0;const LEN=3900,SP=118;
+  const drawAll=()=>{const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2e4a5e');g.addColorStop(1,'#4a7088');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle='#5a4a32';x.fillRect(0,0,12,H);x.fillRect(W-12,0,12,H);
+    x.strokeStyle='rgba(230,240,245,.35)';x.lineWidth=1.4;for(let i=0;i<14;i++){const yy=((i*37+dist*1.0)%(H+40))-20;x.beginPath();x.moveTo(20+(i*53)%250,yy);x.quadraticCurveTo(30+(i*53)%250,yy+6,44+(i*53)%250,yy);x.stroke()}
+    rocks.forEach(r=>{x.fillStyle='#4a4440';x.beginPath();x.ellipse(LX[r.l],r.y,30,18,0,0,7);x.fill();x.fillStyle='#6e6660';x.beginPath();x.ellipse(LX[r.l]-6,r.y-5,16,8,0,0,7);x.fill();
+      x.strokeStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(LX[r.l],r.y+6,34,.3,2.8);x.stroke()});
+    x.save();x.translate(bx,H-60);if(inv>0&&Math.floor(inv*10)%2)x.globalAlpha=.4;x.fillStyle='#b8b0a0';x.strokeStyle='#3a3028';x.lineWidth=2;
+    x.beginPath();x.moveTo(0,-34);x.quadraticCurveTo(16,-10,12,26);x.lineTo(-12,26);x.quadraticCurveTo(-16,-10,0,-34);x.fill();x.stroke();
+    x.fillStyle='#5a3a1e';[-10,4,16].forEach(yy=>{x.beginPath();x.arc(0,yy,4.5,0,7);x.fill()});x.restore()};
+  const end=()=>{run=false;cancelAnimationFrame(raf);winFinal('anduin',`A csónakok épen siklanak ki az utolsó zúgó alól${hits?'':', egyetlen karcolás nélkül'}. Előttetek a Rauros zúgása, a parton pedig Amon Hen erdős lejtője.`)};
+  const step=t=>{if(!$('#rv')){run=false;return}const dt=Math.min(.05,(t-last)/1000||0);last=t;
+    if(window.__autoboat){const up=rocks.filter(r=>r.y<H-60+20&&r.y>H-300);if(up.length){const ny=Math.max(...up.map(r=>r.y));const bad=new Set(up.filter(r=>r.y>ny-40).map(r=>r.l));if(bad.has(lane))lane=[0,1,2].filter(l=>!bad.has(l)).sort((a,b)=>Math.abs(a-lane)-Math.abs(b-lane))[0]??lane}}
+    const v=SP*dt*(1.5+Math.min(1,dist/LEN)*.9);dist+=v;next-=v;if(next<=0&&pi<P.length){const [a,b]=P[pi++];rocks.push({l:a,y:-30});if(b!==a)rocks.push({l:b,y:-30});next=118}
+    rocks.forEach(r=>r.y+=v);rocks=rocks.filter(r=>r.y<H+40);
+    bx+=(LX[lane]-bx)*Math.min(1,dt*12);if(inv>0)inv-=dt;
+    for(const r of rocks){if(!r.hit&&Math.abs(r.y-(H-60))<34&&Math.abs(LX[r.l]-bx)<36&&inv<=0){r.hit=1;hits++;inv=1.2;tone(110,.4,'sawtooth',.12);miss('Reccs! A csónak sziklának ütközik, Samu majdnem a vízbe esik.')}}
+    $('#rprog').style.width=Math.min(100,dist/LEN*100)+'%';drawAll();
+    if(dist>=LEN&&rocks.every(r=>r.y>H-20))return end();raf=requestAnimationFrame(step)};
+  const go=()=>{if(run)return;run=true;dist=0;pi=0;rocks=[];next=60;hits=0;$('#rgo').disabled=true;$('#rgo').textContent='Evezzetek!';msg('');last=performance.now();raf=requestAnimationFrame(step)};
+  const mvL=d=>{lane=Math.max(0,Math.min(2,lane+d));if(!run)drawAll()};
+  $('#rgo').onclick=go;$('#bl').onclick=()=>mvL(-1);$('#br').onclick=()=>mvL(1);
+  const kd=e=>{if(!$('#rv'))return document.removeEventListener('keydown',kd);if(e.key==='ArrowLeft'){mvL(-1);e.preventDefault()}if(e.key==='ArrowRight'){mvL(1);e.preventDefault()}};document.addEventListener('keydown',kd);
+  let sx=null;cv.addEventListener('pointerdown',e=>{sx=e.clientX});cv.addEventListener('pointerup',e=>{if(sx===null)return;const d=e.clientX-sx;if(Math.abs(d)>20)mvL(d>0?1:-1);else{const r=cv.getBoundingClientRect();mvL(e.clientX-r.left<r.width/2?-1:1)}sx=null});
+  drawAll();
+};
+
+Object.assign(HINTS,{
+ party2:['A holmik a kép szélein és a fák között bújnak meg, kicsik és sötét tintával rajzoltak. Nézzétek meg a kerítéseket, a kerti padot, a kapu környékét és a nagy fa ágait.','A pipa a jobb alsó kerítésen, a kulcs a kerek zöld ajtótól balra, a levél a sátor előtti padnál, a térkép a nagy fa törzsén, az emlékiratok a bal alsó sarokban, a hordó alatt.'],
+ breeJ:['Kezdjétek a sarkokkal: a fejléc felül középen van, Gandalf rúnajele jobbra lent, a vörös pecsét balra lent. A fejjel lefelé álló darabot jelöljétek ki, és kétszer nyomjátok meg a ↻ gombot.','Ha kész a levél, olvassátok össze a sorok első, vörös betűit: A, R, A, G, O, R, N. Vándor igazi neve Aragorn.'],
+ councilR:['Az első valami, ami a mederben fut. A második akkor van, amikor nincs fény. A harmadikat megtöri, aki megszólal.','Folyó, sötétség, csend.'],
+ council2:['Haladjatok balról jobbra: egy szilánkot addig forgassatok, amíg vízszintes és a vájat felül van. Ez a jobb szomszédját is elfordítja, de azt a következő lépésben javítjátok.','Csak az utolsó szilánk forog egyedül. Ha balról jobbra haladtok, mindig a soron következőt kell koppintani, amíg egyenes nem lesz.'],
+ moriaD:['Hosszan húzzátok a fényt a falakon, az oszlopokon és a padlón. Öt rúnát kell találni, mindegyik mellett pontok vannak.','A rúnák a pontok sorrendjében: K, E, L, E, T. A kijárat keletre van.'],
+ lorienH:['A kottában a legalsó vonal a bal szélső (leghosszabb) húr, a legfelső vonal a jobb szélső. Számoljátok meg, hányadik vonalon áll egy-egy levél alulról.','A húrok balról számolva: 4, 5, 6, 5, 3, 2, 3, 1.'],
+ anduin:['Kezdjétek Frodóval: Aragornnal ül, és Samu is velük tart, így az a csónak már tele van. Trufa és Pippin mellé kell még egy evezős, Legolas és Gimli pedig együtt ül.','Aragorn, Frodó, Samu · Boromir, Trufa, Pippin · Legolas, Gimli.'],
+ anduinS:['Ne a csónakot nézzétek, hanem a fölötte érkező sziklákat: mindig a szabad ágat keressétek, mielőtt odaérnek.','A folyó a végén egyre gyorsabb. Az egyikőtök figyelje a sziklákat és mondja az irányt, a másik nyomja a gombot. Az ütközés csak időbe kerül, a csónak mindig végigér.']
+});
+
+/* egyszerű tündebetű-kulcs: minden jelhez oda van írva a betű */
+function tgTable(){
+  const K=['A','B','D','F','G','H','K','M','N','P','S','T','V','Z'];
+  return `<div class="note" style="padding-bottom:6px"><p style="margin:0 0 8px">Minden jel egy betű. Keressétek meg a jelet a kulcsban, és olvassátok le, melyik betű áll alatta. Figyeljetek a részletekre: a szár iránya és a kis keresztvonás is számít!</p>
+  <div class="key tgkey">${K.map(c=>`<div>${tg(c,0,'#29231F')}<b>${c}</b></div>`).join('')}</div></div>`;
+}
+Object.assign(HINTS,{
+ fire:['Várjátok meg, amíg a Gyűrű egészen átizzik, aztán a „Kiveszem a fogóval” gombbal vegyétek ki, és forgassátok. A felirat a kis lángnál kezdődik, a pont szóköz. Írjátok fel a jeleket sorban, és keressétek meg őket Bilbó kulcsában.','A jelek: A, S, H, szóköz, N, A, Z, G. A felirat: ASH NAZG.'],
+ weather2:['Hasonlítsátok össze a jeleket a kulccsal: figyeljetek, hogy a szár felfelé vagy lefelé áll, és van-e rajta keresztvonás. A három pont az A betű.','A két szó: HAT NAP.'],
+ final:['A térképen az út Zsákos-dombtól indul, és a kandallón, Bree-n, Széltetőn, Völgyzugolyon, Mórián és Lórienen át az Anduinig tart. Ebben a sorrendben tegyétek a betűket.','A helyes sor: E, L, B, E, R, E, T, H, vagyis ELBERETH.']
+});
+
+/* ================= helyszínenként több fejtörő, történeti sorrendben ================= */
+const STG={
+ party:[[party,'party'],[S2.party,'party2']],
+ fire:[[fire,'fire'],[S2.fire,'fire2']],
+ bree:[[breeJig,'breeJ'],[bree,'bree'],[S2.bree,'bree2']],
+ weather:[[weather,'weather'],[S2.weather,'weather2']],
+ council:[[council,'council'],[councilRid,'councilR'],[S2.council,'council2']],
+ moria:[[moria,'moria'],[S2.moria,'moria2'],[moriaDark,'moriaD']],
+ lorien:[[S2.lorien,'lorien2'],[lorienHarp,'lorienH'],[lorien,'lorien']],
+ anduin:[[anduin,'anduin'],[OLD_RAPIDS,'anduin2'],[S2.anduin,'anduinS']]
+};
+function stg(k){S.st=S.st||{};if(S.st[k]==null)S.st[k]=(S.p1||{})[k]?1:0;return S.st[k]}
+function page(k){setMood(k);window.__solved=false;window.__stage=null;if(k==='final')return finalP();const L=STG[k];const i=S.done[k]?0:Math.min(stg(k),L.length-1);window.__hk=L[i][1];window.__stage={k,i};L[i][0]()}
+function lockStage(){window.__solved=true;document.querySelectorAll('#stage .page button,#stage .page input,#stage .page select').forEach(el=>{if(!['go2','gohome','tomap'].includes(el.id))el.disabled=true})}
+function award(k,text){
+  S.done[k]=1;S.got=(S.got||[]).filter(x=>x!==k).concat(k);if(nDone()===8&&!S.order){S.order=KEYS.slice().sort(()=>Math.random()-.5)}save();bar();
+  const w=document.createElement('div');w.className='won';w.innerHTML=`<p style="margin:0">${text}</p><span class="big">${L[k].letter}</span><p class="small" style="margin:0 0 12px">Új betű a Vörös Könyvbe: <i>${L[k].ev}</i></p><button class="btn red" id="gohome">Vissza a térképre</button>`;
+  const hz=$('#hz');hz.innerHTML='';hz.appendChild(w);$('#gohome').onclick=home;msg('');w.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function advance(k,text){
+  const cs=window.__stage;if(window.__solved||!cs||cs.k!==k)return;
+  if(S.done[k]){lockStage();return award(k,text)}
+  if(cs.i!==Math.min(stg(k),STG[k].length-1))return;
+  lockStage();
+  const n=STG[k].length;S.st=S.st||{};S.st[k]=stg(k)+1;S.p1=S.p1||{};S.p1[k]=1;save();
+  if(S.st[k]>=n)return award(k,text);
+  const left=n-S.st[k];
+  const w=document.createElement('div');w.className='won';w.innerHTML=`<p style="margin:0 0 10px">${text}</p><p class="small" style="margin:0 0 12px">Megvan a ${S.st[k]}. fejtörő a ${n}-ból. A betűhöz még ${left===1?'egy':left} vár rátok ezen a helyszínen.</p><button class="btn red" id="go2">Tovább a következő fejtörőhöz</button>`;
+  const hz=$('#hz');hz.innerHTML='';hz.appendChild(w);$('#go2').onclick=()=>page(k);msg('');w.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function win(k,text){advance(k,text)}
+function winFinal(k,text){advance(k,text)}
+Object.assign(HINTS,{moria:['Kezdjétek Thráin gyerekeivel: ha Frerin a középső és Dís fiatalabb Thorinnál, akkor Thorin a legidősebb. Mindenhol balra kerül az idősebb.','Thráin · Thorin, Frerin, Dís · Fíli, Kíli · Balin, Dwalin · Óin, Glóin · Gimli.']});
+
+/* ================= felnőtt, gondolkodós változat: sorrendben nyíló helyszínek, Vörös Könyv jegyzetek, kapuk, új fejtörők ================= */
+/* a betűk a történet sorrendjében nem adják ki a nevet: a sorrendet a finálé pergamenjei döntik el */
+const WPOS={party:6,fire:0,bree:7,weather:1,council:3,moria:4,lorien:2,anduin:5};
+for(const k in WPOS)L[k].letter='ELBERETH'[WPOS[k]];
+function isOpen(k){const i=KEYS.indexOf(k);if(i<0)return true;return !!S.done[k]||i===0||!!S.done[KEYS[i-1]]}
+const tgw=(w,col)=>[...w].map(c=>c===' '?'<span style="width:14px;display:inline-block"></span>':tg(c,0,col||'#29231F')).join('');
+function tgSample(){return `<div class="note slip tgsam"><p class="slipt">Gandalf cetlije</p><p>„Bilbó kulcsa elveszett. Ezt a három szót viszont még ő írta fel nekem tündebetűkkel, és mellé latin betűkkel is, csak én már más sorrendben jegyeztem le őket. Minden jel egyetlen betű, a három pont is: az az A.” – G.</p>
+  <div class="tgrow">${['PATAK','HANG','SZAG'].map(w=>`<span class="tgword">${tgw(w)}</span>`).join('<span class="tgsep">·</span>')}</div>
+  <p class="tglat">SZAG · PATAK · HANG</p></div>`}
+function tgTable(){const k=(window.__stage||{}).k;if(k==='weather')return `<div class="note"><p>„A jelek ugyanazok, mint a Gyűrűn. A kulcsot a kandallónál fejtettétek meg Gandalf cetlijéből: megtaláljátok a Vörös Könyv jegyzetei között.”</p></div>`;return tgSample()}
+
+/* ---------- a Vörös Könyv jegyzetei: minden a megoldásokból jön, ezért sosem vész el ---------- */
+const RUNEKEY=['D','U','R','I','N','E','L','M','T','K'];
+function notesHtml(){
+  const has=(k,i)=>!!S.done[k]||stg(k)>=i;const out=[];
+  if(has('fire',1))out.push(`<h3>A kandalló: Gandalf cetlije</h3>${tgSample()}`);
+  if(has('bree',2))out.push(`<h3>Bree</h3><p>Vándor, vagyis Aragorn, a <b>4. asztalnál</b> ült a Pajkos Póniban, nála volt a törött kard.</p>`);
+  if(has('council',1))out.push(`<h3>Völgyzugoly: a kilenc társ lapja</h3><ul class="nl">${[['Frodó','hobbit, a Gyűrűhordozó'],['Samu','hobbit, kertész'],['Trufa','hobbit, Bakföldről'],['Pippin','hobbit, Tuk-ivadék'],['Gandalf','mágus, a szürke vándor'],['Aragorn','ember, északi kósza'],['Boromir','ember, Gondorból, Faramir bátyja'],['Legolas','tünde, a Bakacsinerdőből'],['Gimli','törp, Glóin fia']].map(([n,d])=>`<li><b>${n}</b>: ${d}</li>`).join('')}</ul><p class="small">Akik a teraszon maradtak: Bilbó, Faramir (Boromir öccse), Glorfindel, Elladan, Glóin (Gimli apja).</p>`);
+  if(has('council',2))out.push(`<h3>Völgyzugoly: Bilbó három szava</h3><p>Az első kérdés: <b>folyó</b>. A második: <b>sötétség</b>. A harmadik: <b>csend</b>. „Ezek várnak rátok az úton” – mondta Bilbó.</p>`);
+  if(has('moria',2))out.push(`<h3>Mória: Gimli rúnakulcsa</h3><div class="key" style="grid-template-columns:repeat(auto-fill,minmax(52px,1fr))">${RUNEKEY.map(c=>`<div>${runeWord(c,'#29231F')}${c}</div>`).join('')}</div><p class="small">A K-t a „Nem tudunk kimenni” sorból fejtettétek meg.</p>`);
+  const pc=KEYS.filter(k=>S.done[k]).length;
+  out.push(`<h3>Pergamendarabok</h3><p>${pc} darab a nyolcból. Minden megoldott helyszín ad egyet, Amon Henen kellenek majd.</p>`);
+  return out.join('');
+}
+function showNotes(){
+  const o=document.createElement('div');o.className='notesov';o.setAttribute('role','dialog');o.setAttribute('aria-label','A Vörös Könyv jegyzetei');
+  o.innerHTML=`<div class="notesbox"><h2>A Vörös Könyv jegyzetei</h2>${notesHtml()}<div class="row" style="justify-content:center"><button class="btn" id="notesx">Becsukom a Könyvet</button></div></div>`;
+  document.body.appendChild(o);const x=()=>o.remove();$('#notesx').onclick=x;o.onclick=e=>{if(e.target===o)x()};$('#notesx').focus();
+}
+
+/* ---------- kapuk: a völgyzugolyi szavak a következő helyszínek jelszavai ---------- */
+const GATE={
+ moria:{place:'Mória nyugati kapuja, alkonyatkor',title:'A kapu',text:'Egy sima sziklafal áll előttetek, rajta ezüstös rajzolat: egy ajtó körvonala. Alatta törp rúnákkal: „Mondd ki, mi lakik a hegy gyomrában, és az ajtó megnyílik.” Gandalf a Vörös Könyvre néz. „Bilbó három szava közül az egyik épp ide illik.”',ph:'A jelszó',a:[2823026201,56639200,1969949652],ok:'A kő halkan megmozdul, és az ajtó befelé nyílik. Mögötte sötét lépcső vezet lefelé a hegy gyomrába.'},
+ lorien:{place:'Lothlórien határa, a Nimrodel partján',title:'Az erdő őrei',text:'A fák közül íjak szegeződnek rátok. Egy tünde hangja szól fentről: „Embert, törpöt nem engedünk be. Hacsak nem tudjátok, mit kér tőletek ez az erdő. Itt a madár is halkan szól.” Frodó a Vörös Könyvre gondol: Bilbó egyik szava erről szólt.',ph:'Mit kér az erdő?',a:[2359638688,3972368062,3113907479,726633605],ok:'Az íjak leereszkednek. „Csendben jöjjetek. A Hölgy már vár.”'},
+ anduin:{place:'Lórien déli partja, a csónakoknál',title:'A révész kérdése',text:'Az öreg tünde révész a csónakok kötelét fogja. „Mielőtt elengedlek titeket, mondjátok meg: mi visz most délre titeket, gyorsabban, mint a lovak?” Samu súgja: „Ezt Bilbó is kérdezte, Völgyzugolyban.”',ph:'Mi visz délre?',a:[1112814482,2240971695,82628430,2911999838,1754988121,4137336365,3289880494],ok:'A révész elengedi a kötelet. „A folyó. Vigyázzatok rá, és ő is vigyáz rátok.”'}
+};
+Object.assign(HINTS,{
+ gate_moria:['A jelszó egyike annak a három szónak, amelyet Völgyzugolyban Bilbó találós kérdéseire feleltetek. Nyissátok ki a Vörös Könyv jegyzeteit.','Mi lakik egy bánya mélyén? A jelszó: sötétség.'],
+ gate_lorien:['Bilbó három szava közül az egyik épp az, amit az erdő tündéi kérnek. Nyissátok ki a Vörös Könyv jegyzeteit.','A jelszó: csend.'],
+ gate_anduin:['Bilbó első találós kérdésére gondoljatok. A választ a Vörös Könyv jegyzeteiben is megtaláljátok.','A jelszó: folyó.']
+});
+function gatePage(k){
+  const G=GATE[k];
+  frame(k,V[k],G.place,G.title,`<p class="drop">${G.text}</p>${inp(G.ph)}`,'gate_'+k);
+  $('#f').onsubmit=e=>{e.preventDefault();const v=$('#in').value,h=hash(norm(v)),h2=hash(norm(v.replace(/^\s*az?\s+/i,'')));
+    if(G.a.includes(h)||G.a.includes(h2)){S.gate=S.gate||{};S.gate[k]=1;save();lockStage();
+      const w=document.createElement('div');w.className='won';w.innerHTML=`<p style="margin:0 0 12px">${G.ok}</p><button class="btn red" id="go2">Belépünk</button>`;
+      const hz=$('#hz');hz.innerHTML='';hz.appendChild(w);$('#go2').onclick=()=>page(k);msg('');return}
+    (v.trim()?miss('Semmi sem mozdul.'):msg('Írjátok be a jelszót.','bad'))};
+}
+function page(k){setMood(k);window.__solved=false;window.__stage=null;if(k==='final')return finalP();
+  if(!isOpen(k))return home();
+  if(GATE[k]&&!S.done[k]&&stg(k)===0&&!(S.gate||{})[k]){window.__hk='gate_'+k;window.__stage={k,i:-1};return gatePage(k)}
+  const Lst=STG[k];const i=S.done[k]?0:Math.min(stg(k),Lst.length-1);window.__hk=Lst[i][1];window.__stage={k,i};Lst[i][0]()}
+
+/* ---------- Zsákos-domb 2: Bilbó találós listája ---------- */
+const HOR={pipa:'Füstöt ereget, mégsem ég le soha a ház.',kulcs:'Foga van, de nem harap. Ha megfordul, megnyílik az út.',level:'Bilbó utolsó szava, papírba zárva, viaszpecsét alatt.',terkep:'Hegyek és folyók férnek rá, mégis összehajthatod.',konyv:'Egy egész élet kalandjai, vörös kötésben.'};
+const HORD=['level','terkep','pipa','konyv','kulcs'];
+function partyHunt(){
+  const got=new Set();let wrong=0;
+  frame('party',V.party,'Zsákos-domb, a buli éjszakáján','Bilbó találós listája',`
+  <p class="drop">Az ajándékok a helyükre kerültek. Lobélia már a kertkapunál szimatol: ha valami érdekeset talál, elviszi. Bilbó öt holmit hagyott szanaszét a kertben, de a cetlijén, a maga tréfás módján, egyiket sem nevezte meg.</p>
+  <div class="note slip"><p class="slipt">Bilbó cetlije</p><p>„Frodó, szedd össze ezt az ötöt, mielőtt Lobélia megtalálja. Kint vannak a kertben, a fák és a kerítések között. Hogy mik? Találd ki! – B.”</p><ol class="hor">${HORD.map(k=>`<li id="h_${k}">${HOR[k]}</li>`).join('')}</ol></div>
+  <p class="lbl">Előbb fejtsétek meg, mit kell keresni, aztán koppintsatok rá a képen. Telefonon oldalra is húzhatjátok a képet.</p>
+  <div class="huntw"><div class="hunt" id="hunt"><img src="kepek/party.jpg" alt="Bilbó kertje a buli estéjén" draggable="false">${HO.map(([k,n,x,y,s])=>`<button class="hobj" data-k="${k}" style="left:${x}%;top:${y}%" aria-label="${n}"><svg viewBox="0 0 36 26" aria-hidden="true">${s}</svg></button>`).join('')}</div></div>`,'party2');
+  $('#hunt').onclick=e=>{const b=e.target.closest('.hobj');
+    if(!b){wrong++;if(wrong%3===0)return miss('Frodó össze-vissza kapkod a kertben, Lobélia gyanakodva közelebb jön.');return msg('Ott nincs semmi.','')}
+    const k=b.dataset.k;if(got.has(k))return;got.add(k);b.classList.add('found');const n=HO.find(h=>h[0]===k)[1];const li=$('#h_'+k);li.classList.add('ok');li.innerHTML=`${HOR[k]} <b>☑ ${n}</b>`;
+    msg(`Megvan: ${n}. (${got.size}/5)`,'ok');
+    if(got.size===5)win('party','Frodó épp az utolsót dugja a zsebébe, amikor Lobélia benyit a kertkapun, és csak egy üres padot talál. Bilbó holmijai biztonságban vannak.')};
+}
+
+/* ---------- Bree 3: a kulcs az asztal száma ---------- */
+function breeCipher(){
+  frame('bree',V.bree,'Bree, a fogadó egy hátsó szobája','Gandalf levelének utóirata',`
+  <p class="drop">Vándor ül veletek a kis szobában. A levél hátoldalán egy utóirat áll, amit Gandalf titkosírással írt, hogy csak az értse, aki már megtalálta a barátját.</p>
+  <div class="note"><p>„Ui. Minden betűt léptess vissza a huszonhat betűs latin ábécében annyi hellyel, ahányadik asztalnál a barátod ült aznap este, amikor rátaláltál. Az ábécé végén kezdd újra elölről. – G.”</p></div>
+  <p style="font:600 clamp(22px,5vw,30px)/1.3 'Cinzel',serif;letter-spacing:.12em;text-align:center;margin:14px 0">E OEVH RIZI REVWMP</p>
+  <p>Mi a neve a törött kardnak?</p>${inp('A kard neve')}`,'bree2');
+  $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if(h===2022237402)return win('bree','Vándor kihúzza a hüvelyből a kettétört pengét. „Narsil. A kard, amely levágta a Gyűrűt Szauron kezéről. Újra kovácsolják majd.” Most már tudjátok, hogy megbízhattok benne.');
+   ($('#in').value.trim()?miss('Vándor elmosolyodik: „Nem egészen.”'):msg('Írjátok be a kard nevét.','bad'))};
+}
+
+/* ---------- Széltető 1: a gyógyfőzet ---------- */
+const HERB=[['kiralyfu','Királyfű',4],['cickafark','Cickafark',2],['kamilla','Kamilla',1],['csalan','Csalán',3],['urom','Üröm',5],['fagyongy','Fagyöngy',-1]];
+function weatherHerbs(){
+  const sel=new Set();
+  frame('weather',V.weather,'Széltető, Amon Sûl romjai alatt, éjszaka','A gyógyfőzet',`
+  <p class="drop">Öt Lovas jött fel a domboldalon, és egy hideg penge átdöfte Frodó vállát. Vándor tűzzel űzte el őket, de a seb nem gyógyul, a hideg terjed. Hat gyógyfüvet hoz fel a sötétből. „Mindegyik melegít vagy hűt valamennyit. A seb hidege hét fok: pontosan ennyi meleget kell adnia a főzetnek, se többet, se kevesebbet.”</p>
+  <div class="note"><p>„Pontosan három fű kerülhet az üstbe, mindegyikből egy.”</p><p>„A királyfű négy fokkal melegít.”</p><p>„A cickafark feleannyit melegít, mint a királyfű.”</p><p>„A csalán eggyel kevesebbet ad, mint a királyfű.”</p><p>„A kamilla a leggyengébb melegítő: egyetlen fok.”</p><p>„Az üröm annyit melegít, mint a cickafark és a csalán együtt.”</p><p>„A fagyöngy nem melegít, hanem hűt, egy fokkal.”</p><p>„Az üröm és a csalán együtt méreg: soha ne kerüljenek egy üstbe.”</p></div>
+  <div class="cands" id="cd">${HERB.map(([k,n],i)=>`<button class="cand" data-i="${i}" aria-pressed="false"><b>${n}</b><small>egy marék</small></button>`).join('')}</div>
+  <div class="row"><button class="btn" id="go">Megfőzöm</button><span class="small" id="cn">0 / 3 az üstben</span></div>`,'weather');
+  $('#cd').onclick=e=>{const b=e.target.closest('.cand');if(!b||window.__solved)return;const i=+b.dataset.i;if(sel.has(i))sel.delete(i);else{if(sel.size>=3)return msg('Az üstbe csak három fű fér.','bad');sel.add(i)}b.setAttribute('aria-pressed',sel.has(i));$('#cn').textContent=sel.size+' / 3 az üstben';msg('')};
+  $('#go').onclick=()=>{if(sel.size!==3)return msg('Pontosan három füvet tegyetek az üstbe.','bad');const s=[...sel];
+    if(s.includes(3)&&s.includes(4))return miss('Vándor kikapja a kezetekből az üstöt: „Üröm és csalán együtt? Ez méreg!”');
+    const t=s.reduce((a,i)=>a+HERB[i][2],0);
+    if(t!==7)return miss(t<7?'Frodó még mindig didereg: a főzet túl gyenge.':'Frodó homlokát kiveri a víz: a főzet túl erős.');
+    win('weather','Vándor a forró vízbe morzsolja a füveket, és édes, friss illat tölti be a tisztást. Frodó arca kisimul. Nem gyógyult meg, de kitart. Ekkor Vándor észrevesz valamit a rom tetején.')};
+}
+
+/* ---------- Mória 3: a sötét terem, rúnák egy kőpárkányon ---------- */
+function moriaDark2(){
+  const MK=[['K',9,47],['E',27,52],['L',46,44],['E',65,55],['T',84,47]];
+  frame('moria',V.moria,'Mória, a Mazarbul-terem','Sötétben',`
+  <p class="drop">Gandalf botjának fénye kialszik. Koromsötét van, a mélyből dobszó hallatszik: dum, dum. Gimli suttog: „Durin népe a kijárat irányát mindig a terem falán körbefutó kőpárkányra véste, kis rúnákkal. Úgy kell olvasni, ahogy mi írunk: balról jobbra.”</p>
+  <p class="lbl">Húzzátok az ujjatokat (vagy az egeret) a sötét képen: a fáklya fénye ott világít.</p>
+  <div class="dark" id="dk"><img src="kepek/moria.jpg" alt="" draggable="false"><i class="ledge" aria-hidden="true"></i>${MK.map(([c,x,y])=>`<svg class="mk" viewBox="0 0 34 34" style="left:${x}%;top:${y}%" aria-hidden="true">${rune(c,8,2,'#e8c878',2.4)}</svg>`).join('')}<div class="torch" id="tch"></div></div>
+  <div class="note"><p>„A rúnákat az előbb kiegészített kulccsal olvashatjátok el. Ha elfelejtettétek, Frodó beírta a Vörös Könyv jegyzetei közé.”</p></div>
+  <p>Merre van a kijárat?</p>${inp('Az irány')}`,'moriaD');
+  const dk=$('#dk'),t=$('#tch');
+  const mv=e=>{const r=dk.getBoundingClientRect(),p=e.touches?e.touches[0]:e;t.style.setProperty('--x',(p.clientX-r.left)+'px');t.style.setProperty('--y',(p.clientY-r.top)+'px')};
+  dk.addEventListener('pointermove',mv);dk.addEventListener('pointerdown',mv);dk.addEventListener('touchmove',e=>{mv(e);e.preventDefault()},{passive:false});
+  $('#f').onsubmit=e=>{e.preventDefault();const h=hash(norm($('#in').value));if(h===2029553618||h===1652752415)return win('moria','„Kelet! A Hídon át, a Hajnalkapuhoz!” Gandalf botja újra felizzik, és a Szövetség rohanni kezd a sötét csarnokokon át, kelet felé, a napfény felé.');
+    ($('#in').value.trim()?miss('Gimli megrázza a fejét: „Nem erre. Olvassátok újra a rúnákat, balról jobbra.”'):msg('Írjátok be az irányt.','bad'))};
+}
+
+/* ---------- Lórien 1: a tükör találós kérdése ---------- */
+function lorienMirror(){
+  frame('lorien',V.lorien,'Lothlórien, Galadriel kertje','A Hölgy tükre',`
+  <p class="drop">Este a Hölgy egy ezüsttálhoz vezeti Frodót és Samut. A víz tükrében betűk úsznak, de minden fordítva látszik bennük, ahogy a tükörben szokás. „Ha megfejtitek, megkapjátok, amire a legsötétebb úton szükségetek lesz.”</p>
+  <div class="note" style="text-align:center"><div style="transform:scaleX(-1);font-size:19px;line-height:1.7">Nappal nem látod, pedig ott van.<br>Éjjel ezer is van belőle az égen.<br>Mégis egyetlen fénye elég,<br>hogy a legmélyebb sötétben is utat mutasson.<br>Mi az?</div></div>
+  ${inp('Mi az?')}`,'lorien2');
+  $('#f').onsubmit=e=>{e.preventDefault();const v=$('#in').value,ok=[490637246,1716535032,645368742,3548018333,2055159783];if(ok.includes(hash(norm(v)))||ok.includes(hash(norm(v.replace(/^\s*az?\s+/i,'')))))return win('lorien','A víz elsimul, és egyetlen fényes pont marad benne. „Egy csillag fénye” – mondja a Hölgy. – „Ha minden más fény kialszik, ez még ott lesz veletek.”');
+   (v.trim()?miss('A tükör vize megremeg, a betűk elmosódnak.'):msg('Írjátok be a megfejtést.','bad'))};
+}
+
+/* ---------- Lórien 2: a hárfa, szótagszámláló vers ---------- */
+const HARPV=['Ezüst a fény','fák alatt dalol','folyó hallgat, figyel','levél hull vízre','álmodik','messze','száll a dal','Csend.'];
+function lorienHarp2(){
+  const F=[293.7,349.2,392,440,523.3,587.3,698.5],M=HARPV.map(l=>[...l.toLowerCase()].filter(c=>'aáeéiíoóöőuúüű'.includes(c)).length-1);let pos=0;
+  frame('lorien',V.lorien,'Lothlórien, a búcsú napján','A Hölgy dala',`
+  <p class="drop">A Hölgy egy tündehárfát nyújt Frodó felé. „Ha el tudjátok játszani a búcsúdalunkat, a fák emlékezni fognak rátok.” Kotta nincs, csak egy vers egy mallornlevélen. „A tündék a dalt a szavakba rejtik.”</p>
+  <div class="note"><p>A vers minden sora egy hang. Ahány szótagból áll a sor, annyiadik húrt kell megpendíteni, balról számolva: a bal szélső, leghosszabb húr az 1., a jobb szélső, legrövidebb a 7. Minden magánhangzó egy szótag.</p></div>
+  <div class="note poem" style="text-align:center;font-style:italic;line-height:1.8">${HARPV.join('<br>')}</div>
+  <div class="harp" id="hp">${F.map((f,i)=>`<button class="hstr" data-i="${i}" aria-label="${i+1}. húr" style="--h:${96-i*9}%"><i></i><span class="hnum">${i+1}</span></button>`).join('')}</div>
+  <p class="small" style="text-align:center" id="hpp">Eddig eltalált hangok: 0 / ${M.length}</p>`,'lorienH');
+  $('#hp').onclick=e=>{const b=e.target.closest('.hstr');if(!b||pos>=M.length||window.__solved)return;const i=+b.dataset.i;pluck(F[i]);b.classList.remove('vib');void b.offsetWidth;b.classList.add('vib');
+    if(i!==M[pos]){pos=0;$('#hpp').textContent=`Eddig eltalált hangok: 0 / ${M.length}`;return miss('A hang hamisan cseng, a levelek megrezzennek. Kezdjétek elölről.')}
+    pos++;$('#hpp').textContent=`Eddig eltalált hangok: ${pos} / ${M.length}`;msg('');
+    if(pos===M.length)setTimeout(()=>win('lorien','A dal utolsó hangja elhal a fák között. A Hölgy elmosolyodik, és a folyópartra hívja a Szövetséget: ott várnak rájuk a búcsúajándékok.'),400)};
+}
+
+/* ---------- Lórien 3: az ajándékok, a korábbi helyszínek tényei alapján ---------- */
+function lorienGifts(){
+  const W=['Aragorn','Boromir','Trufa és Pippin','Legolas','Gimli','Samu','Frodó'];
+  const G=['<b>Egy hüvely.</b> „Annak, aki Bree-ben a törött kardot rejtette a köpenye alatt.”','<b>Egy aranyöv.</b> „Annak, aki Gondorból jött, és az öccse otthon maradt.”','<b>Két egyforma ezüstöv.</b> „Annak a kettőnek, akik közül az egyik Bakföldről jött, a másik Tuk-ivadék.”','<b>Egy íj.</b> „Annak, aki a Bakacsinerdőből érkezett.”','<b>Három szál haj.</b> „Annak, akinek az apja Völgyzugolyban maradt, a teraszon.”','<b>Egy kis szürke doboz.</b> „Annak, aki otthon a kertet gondozza.”','<b>Egy kristályfiola.</b> „Annak, aki a terhet viszi, amiért mindannyian útnak indultatok.”'];
+  const order=[3,0,5,1,6,2,4];
+  frame('lorien',V.lorien,'Lothlórien, a búcsú napján','Galadriel ajándékai',`
+  <p class="drop">A folyóparton a Hölgy búcsúajándékokat oszt. Nem mondja ki, kinek szánja őket: csak arra utal, amit az úton magatok is láttatok. Kié melyik?</p>
+  <div class="note"><p>Ami Bree-ben és Völgyzugolyban kiderült, azt Frodó beírta a Vörös Könyv jegyzetei közé.</p></div>
+  <div class="match">${order.map(k=>`<div class="mrow" id="w${k}"><span>${G[k]}</span><select class="sel" data-k="${k}" aria-label="${G[k].replace(/<[^>]+>/g,'')}"><option value="">– kié? –</option>${W.map((w,j)=>`<option value="${j}">${w}</option>`).join('')}</select></div>`).join('')}</div>
+  <div class="row"><button class="btn" id="go">Beszállunk a csónakokba</button></div>`,'lorien');
+  $('#go').onclick=()=>{let ok=0,e=0;G.forEach((g,k)=>{const v=document.querySelector(`select[data-k="${k}"]`).value;if(v==='')e++;const r=v!==''&&+v===k;$('#w'+k).className='mrow '+(v===''?'':r?'ok':'no');ok+=r});
+    if(e)return msg('Még nem került minden ajándék gazdához.','bad');if(ok<7)return miss(`${ok} ajándék van jó kézben a hétből.`);
+    win('lorien','A Hölgy felemeli a kezét, a csónakok elsodródnak. Gimli a hajszálakat a szíve fölött hordja, Frodó a fiolát a zsebében.')};
+}
+
+/* ---------- Anduin 3: mélységmérés ---------- */
+const DG=[[6,5,2],[5,3,6],[9,8,3],[8,4,7]];
+function anduinDepth(){
+  const ch=[null,null,null,null],LN=['bal','közép','jobb'];
+  frame('anduin',V.anduin,'Az Anduin, a zúgók alatt','Mélységmérés',`
+  <p class="drop">A zúgókon túl vagytok, de a folyó itt sekély és köves. Aragorn a csónak orrából méri a mélységet, és a számokat egy kéregdarabra karcolja. „Négy szakasz jön. Mindegyiknél három ág van: bal, közép, jobb.”</p>
+  <div class="note"><p>„Szakaszról szakaszra csak egyenesen mehetünk tovább, vagy át a szomszédos ágba. Balról jobbra egyszerre nem lehet átvágni.”</p><p>„A számok a mélységet mutatják. A teli csónakok miatt a négy ág mélységének összesen pontosan kétszer annyinak kell lennie, ahányan ültök a három csónakban. Se több, se kevesebb, különben vagy zátonyra futunk, vagy elsodor az ár.”</p></div>
+  <div class="dgrid" id="dg"><div class="dgh"><span></span>${LN.map(l=>`<b>${l}</b>`).join('')}</div>${DG.map((r,i)=>`<div class="dgr"><span>${i+1}.</span>${r.map((v,j)=>`<button class="dgc" data-i="${i}" data-j="${j}" aria-pressed="false" aria-label="${i+1}. szakasz, ${LN[j]} ág, mélység ${v}">${v}</button>`).join('')}</div>`).join('')}</div>
+  <div class="row"><button class="btn" id="gk">Erre evezünk</button><span class="small" id="dsum">Összeg: 0</span></div>`,'anduinS');
+  const draw=()=>{document.querySelectorAll('.dgc').forEach(b=>b.setAttribute('aria-pressed',ch[+b.dataset.i]===+b.dataset.j));$('#dsum').textContent='Összeg: '+ch.reduce((a,j,i)=>a+(j===null?0:DG[i][j]),0)};
+  $('#dg').onclick=e=>{const b=e.target.closest('.dgc');if(!b||window.__solved)return;const i=+b.dataset.i,j=+b.dataset.j;ch[i]=ch[i]===j?null:j;draw();msg('')};
+  $('#gk').onclick=()=>{if(ch.includes(null))return msg('Mind a négy szakaszon válasszatok ágat.','bad');
+    for(let i=0;i<3;i++)if(Math.abs(ch[i]-ch[i+1])>1)return miss(`${i===0?"Az":"A"} ${i+1}. és a ${i+2}. szakasz között nem lehet átvágni a folyón.`);
+    const s=ch.reduce((a,j,i)=>a+DG[i][j],0);if(s!==16)return miss(s<16?'A csónak alja végigcsikorog a köveken: túl sekély.':'Az ár megkapja a csónakot: túl mély.');
+    win('anduin','A csónakok épen siklanak át a sekélyeken. Előttetek a Rauros zúgása, a parton pedig Amon Hen erdős lejtője.')};
+}
+
+/* ---------- finálé: a csillagtérkép ---------- */
+const MKS=['<circle cx="8" cy="8" r="5"/>','<rect x="3" y="3" width="10" height="10"/>','<path d="M8 2 L14 14 H2Z"/>','<path d="M8 1 L15 8 L8 15 L1 8Z"/>','<path d="M6 2 H10 V6 H14 V10 H10 V14 H6 V10 H2 V6 H6Z"/>','<circle cx="8" cy="8" r="5" fill="none" stroke-width="3"/>','<path d="M11 2 A6 6 0 1 0 11 14 A4.5 4.5 0 1 1 11 2Z"/>','<path d="M2 6 H14 V10 H2Z"/>'];
+const BND=[3,6,0,5,2,7,1,4];
+const mk=i=>`<svg viewBox="0 0 16 16" class="smk" aria-hidden="true"><g fill="#3a2410" stroke="#3a2410">${MKS[i]}</g></svg>`;
+function finalP(){
+  if(nDone()<8)return home();window.__hk='final';
+  const pieces=[...'ELBERETH'].map((l,i)=>({l,a:BND[i],b:BND[(i+1)%8],star:i===0}));
+  const pool=[5,2,7,0,3,6,1,4];let slot=Array(8).fill(null),pick=null;
+  frame('final',V.final,'Amon Hen, a Látás Széke','A Szem keres',`
+  <p class="drop">Boromir megpróbálta elvenni a Gyűrűt, és Frodó az ujjára húzta, hogy elmeneküljön. Most a Látás Székén ül, és egy Szemet lát, amely őt keresi. Egy név kell, egy kiáltás a sötétség ellen. A szék előtti kőkorongon nyolc mélyedés van körben, mintha csak a Vörös Könyv nyolc pergamendarabját várná.</p>
+  <div class="note"><p>Minden darab két szélén egy-egy jel áll. Az óramutató járása szerint egymás mellé kerülő darabok közt a jeleknek egyezniük kell: egy darab jobb szélén lévő jel a következő darab bal szélén folytatódik.</p><p>A betűk a Vörös Könyvben abban a sorrendben állnak, ahogy az úton megszereztétek őket, de a név nem így olvasható. Ha minden darab a helyén van, a név az óramutató járása szerint olvasható ki, a fényes csillagos darabtól kezdve.</p></div>
+  <p class="lbl">Koppintsatok egy darabra, majd egy mélyedésre a korongon. Egy lerakott darabra koppintva visszaveszitek.</p>
+  <div class="disc" id="dc">${[...Array(8)].map((_,s)=>{const a=s*45-90,x=50+38*Math.cos(a*Math.PI/180),y=50+38*Math.sin(a*Math.PI/180);return `<button class="dslot" data-s="${s}" style="left:${x}%;top:${y}%" aria-label="${s+1}. mélyedés"></button>`}).join('')}<span class="dmid">✶</span></div>
+  <div class="ppool" id="pp"></div>
+  <div class="row"><button class="btn red" id="cry">Felkiáltok!</button></div>`);
+  const card=p=>`<span class="pc">${mk(p.a)}<b>${p.star?'<i class="pstar">★</i>':''}${p.l}</b>${mk(p.b)}</span>`;
+  const draw=()=>{document.querySelectorAll('.dslot').forEach(b=>{const s=+b.dataset.s,p=slot[s];b.innerHTML=p===null?'':card(pieces[p]);b.classList.toggle('full',p!==null)});
+    $('#pp').innerHTML=pool.filter(p=>!slot.includes(p)).map(p=>`<button class="ppc" data-p="${p}" aria-pressed="${pick===p}" aria-label="Pergamendarab, ${pieces[p].l} betűvel">${card(pieces[p])}</button>`).join('')||'<span class="small">Minden darab a korongon.</span>'};
+  draw();
+  $('#pp').onclick=e=>{const b=e.target.closest('.ppc');if(!b)return;const p=+b.dataset.p;pick=pick===p?null:p;draw();msg('')};
+  $('#dc').onclick=e=>{const b=e.target.closest('.dslot');if(!b||window.__solved)return;const s=+b.dataset.s;
+    if(pick!==null){if(slot[s]!==null)slot[s]=null;slot[s]=pick;pick=null}else if(slot[s]!==null)slot[s]=null;draw();msg('')};
+  $('#cry').onclick=()=>{if(window.__solved)return;if(slot.includes(null))return msg('Még nem került minden darab a korongra.','bad');
+    let bad=0;for(let s=0;s<8;s++)if(pieces[slot[s]].b!==pieces[slot[(s+1)%8]].a)bad++;
+    if(bad)return miss(`${bad} helyen nem folytatódik a jel a szomszédos darabon. A Szem egyre közelebb.`);
+    const s0=slot.findIndex(p=>pieces[p].star);const w=[...Array(8)].map((_,i)=>pieces[slot[(s0+i)%8]].l).join('');
+    if(w!=='ELBERETH')return miss(`„${w}!” A Szem tovább keres.`);
+    window.__solved=true;$('#dc').classList.add('blaze');msg('ELBERETH! A csillagok úrnőjének neve, a tündék kiáltása a sötétség ellen. Ugyanaz a csillagfény, amelyet a Hölgy tükrében láttatok.','ok');S.end=Date.now();save();setTimeout(end,3200)};
+}
+
+/* ---------- tippek ---------- */
+Object.assign(HINTS,{
+ fire:['Várjátok meg, amíg a Gyűrű egészen átizzik, aztán vegyétek ki a fogóval, és forgassátok. Gandalf cetlijén a három jeles szó közül kettőben ugyanaz a jel áll a végén: ez a két szó a SZAG és a HANG. A harmadik a PATAK.','Ahol a három pont áll, az az A. Az első szó PATAK, a második HANG, a harmadik SZAG. Így a Gyűrű felirata: ASH NAZG.'],
+ weather:['Először számoljátok ki mind a hat fű értékét: királyfű 4, cickafark 2, csalán 3, kamilla 1. Az üröm a cickafark és a csalán összege.','Két hármas adja ki a +7-et: királyfű + cickafark + kamilla, illetve üröm + csalán + fagyöngy. Az utóbbi méreg.'],
+ weather2:['Nyissátok ki a Vörös Könyv jegyzeteit: Gandalf cetlijéről már tudjátok, melyik jel melyik betű. A három pont az A.','A két szó: HAT NAP.'],
+ bree2:['Melyik asztalnál ült Vándor? Ennyivel kell visszaléptetni minden betűt: E → A.','A titkos sor: A KARD NEVE NARSIL. A válasz: Narsil.'],
+ party2:['Fejtsétek meg előbb a sorokat: füst, fog, pecsét, összehajtható hegyek, vörös kötés.','Búcsúlevél, térkép, pipa, emlékirat (könyv), kapukulcs. A pipa a jobb alsó sarokban, a kulcs balra a kerítésnél, a könyv a bal alsó sarokban.'],
+ moria2:['A kulcsban és a sír feliratában minden betű megvan, csak egy hiányzik. Melyik szó lehet „TUDUN_”?','A hiányzó jel a K. A mondat: NEM TUDUNK KIMENNI.'],
+ moriaD:['Keressétek a kőpárkányt a sötét képen, és olvassátok a rúnákat balról jobbra. A K jelét az előző feladatban fejtettétek meg.','K, E, L, E, T: a kijárat keleten van.'],
+ lorien2:['Olvassátok tükörből. Mi az, amiből éjjel ezer is van az égen, nappal pedig nem látszik?','A megfejtés: csillag.'],
+ lorienH:['Számoljátok meg minden sorban a magánhangzókat: „Ezüst a fény” = e, ü, a, é, vagyis 4. Ez a 4. húr.','A húrok sorban: 4, 5, 6, 5, 3, 2, 3, 1.'],
+ lorien:['Nyissátok ki a Vörös Könyv jegyzeteit: a völgyzugolyi lapokon minden társról ott áll, honnan jött és ki kicsoda.','Hüvely Aragornnak, aranyöv Boromirnak, ezüstövek Trufának és Pippinnek, íj Legolasnak, hajszálak Gimlinek, doboz Samunak, fiola Frodónak.'],
+ anduinS:['Hányan ültök a csónakokban? 3 + 3 + 2 = 8, tehát a négy szám összege 16. A bal ágból nem lehet egyből a jobba lépni.','Bal (6), közép (3), jobb (3), közép (4): összesen 16.'],
+ final:['Kezdjétek a fényes csillagos darabbal, és keressétek meg azt a darabot, amelynek a bal szélén ugyanaz a jel áll, mint a csillagos darab jobb szélén. Így tovább körbe.','A sorrend a csillagtól: E, L, B, E, R, E, T, H. A név: ELBERETH.']
+});
+STG.party[1][0]=partyHunt;
+STG.bree[2][0]=breeCipher;
+STG.weather[0][0]=weatherHerbs;
+STG.moria[2][0]=moriaDark2;
+STG.lorien[0][0]=lorienMirror;STG.lorien[1][0]=lorienHarp2;STG.lorien[2][0]=lorienGifts;
+STG.anduin[2][0]=anduinDepth;
 
 /* ---------- indítás ---------- */
 if(S.end)end();else if(S.cur&&L[S.cur]&&!(S.cur!=='final'&&S.done[S.cur]))page(S.cur);else home();
