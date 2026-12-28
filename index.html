@@ -813,7 +813,7 @@ const chairSvg=(x,big)=>{const w=big?56:42,hb=big?54:40,s=big?1:0;
 const SEATS=`<svg viewBox="0 0 600 140" class="inkwob" role="img" aria-label="Bilbó ültetési rajza: Bilbó helye, mellette sorban az 1–5. szék"><path d="M12 108 Q300 100 588 108" fill="none" stroke="#65432D" stroke-width="1.2" opacity=".6"/>${chairSvg(52,1)}<text x="52" y="128" text-anchor="middle" font-size="15" font-style="italic" fill="#29231F" font-family="Noto Serif,Georgia,serif">Bilbó helye</text>${[1,2,3,4,5].map(i=>chairSvg(70+i*92,0)+`<text x="${70+i*92}" y="128" text-anchor="middle" font-size="17" font-weight="600" fill="#29231F" font-family="Cinzel,Georgia,serif">${i}.</text>`).join('')}<path d="M150 18 H560" fill="none" stroke="#29231F" stroke-width="1.2" stroke-dasharray="3 5"/><path d="M552 13 l9 5 -9 5" fill="none" stroke="#29231F" stroke-width="1.2"/><text x="355" y="12" text-anchor="middle" font-size="13" font-style="italic" fill="#4f3f31" font-family="Noto Serif,Georgia,serif">egyre távolabb Bilbótól</text></svg>`;
 
 function party(){
-  const PN=['Angelika','Milo','Lobélia','Dóra','Hugó'];
+  const PN=['Angelika','Milo','Lobélia','Dóra','Hugó'];const PNO=[0,3,4,2,1];
   const G=[['tukor','egy domború tükör'],['toll','egy aranytoll és tinta'],['kanal','egy doboz ezüstkanál'],['kosar','egy papírkosár'],['polc','egy könyvespolc']];
   const ANS={tukor:0,toll:1,kanal:2,kosar:3,polc:4};
   frame('party',V.party,'Zsákos-domb, szeptember huszonkettedikén','Az ajándékcédulák',`
@@ -821,7 +821,7 @@ function party(){
   <figure class="seatplan" aria-hidden="true">${SEATS}</figure>
   <div class="note slip"><p class="slipt">Bilbó ültetési jegyzete</p><p>Lobélia a középső székre ül, hogy mindent lásson.</p><p>Hugó a lehető legmesszebb ül tőlem.</p><p>A tükör ahhoz kerül, aki hozzám a legközelebb ül.</p><p>A tollat Angelika szomszédja kapja.</p><p>A papírkosár Hugó szomszédjáé.</p><p>Dóra nem ül a tükör mellett.</p><p>A könyvespolc a sor valamelyik végére kerül.</p><p>A kanalakat se Dóra, se Milo, se Angelika nem kapja.</p><p>Milo közelebb ül hozzám, mint Dóra. – B.</p></div>
   <p class="lbl gtl">Az ajándékasztal</p>
-  <div class="match gifts">${G.map(([k,g])=>`<div class="mrow" id="q${k}"><span class="gname"><span class="gico">${GIFT[k]}</span><b>${g[0].toUpperCase()+g.slice(1)}</b></span><select class="sel" data-k="${k}" aria-label="${g} címzettje"><option value="">– kinek? –</option>${PN.map((p,j)=>`<option value="${j}">${p}</option>`).join('')}</select></div>`).join('')}</div>
+  <div class="match gifts">${[2,4,0,3,1].map(i=>G[i]).map(([k,g])=>`<div class="mrow" id="q${k}"><span class="gname"><span class="gico">${GIFT[k]}</span><b>${g[0].toUpperCase()+g.slice(1)}</b></span><select class="sel" data-k="${k}" aria-label="${g} címzettje"><option value="">– kinek? –</option>${PNO.map(j=>[PN[j],j]).map(([p,j])=>`<option value="${j}">${p}</option>`).join('')}</select></div>`).join('')}</div>
   <div class="row"><button class="btn" id="gk">Cédulák felragasztása</button></div>`);
   $('#gk').onclick=()=>{let ok=0,e=0;G.forEach(([k])=>{const v=document.querySelector(`select[data-k="${k}"]`).value;if(v==='')e++;const g=v!==''&&+v===ANS[k];$('#q'+k).className='mrow '+(v===''?'':g?'ok':'no');ok+=g});
     if(e)return msg('Még nem került minden ajándékra cédula.','bad');if(ok<5)return miss(`${ok} cédula van jó helyen az ötből.`);
@@ -835,7 +835,7 @@ function council(){
   frame('council',V.council,'Völgyzugoly, egy őszi reggelen','Kilenc gyalogos',`
   <p class="drop">A tanács véget ért: a Gyűrűt délre kell vinni, a tűzbe. Elrond kilenc társat választ, a Kilenc Lovas ellen. A jelöltek ott ülnek a teraszon.</p>
   <div class="note"><p>„Kilencen legyenek, ahogy kilencen üldözik őket.”</p><p>„A Gyűrűhordozó mellett a Szabad Népek mindegyike képviseltesse magát: a tündék, a törpök és az emberek is. Az emberek közül kettő menjen: aki északról jött, és a két gondori testvér közül az idősebb.”</p><p>„A szürke vándor velük tart.”</p><p>„Saját házamból nem küldök senkit. A törp apja a tanácsban beszélt, de az útra a fiatalabb vállalkozzon.”</p><p>„A Gyűrűhordozó vihet magával barátokat, de a legidősebb hobbit itt marad.”</p></div>
-  <div class="cands" id="cd">${C.map((c,k)=>`<button class="cand" data-k="${k}" aria-pressed="false"><b>${c[0]}</b><small>${c[1]}</small></button>`).join('')}</div>
+  <div class="cands" id="cd">${C.map((c,k)=>[c,k]).sort((a,b)=>a[0][0].localeCompare(b[0][0],'hu')).map(([c,k])=>`<button class="cand" data-k="${k}" aria-pressed="false"><b>${c[0]}</b><small>${c[1]}</small></button>`).join('')}</div>
   <div class="row"><button class="btn" id="go">Útnak indulnak</button><span class="small" id="cn">0 / 9 kiválasztva</span></div>`);
   $('#cd').onclick=e=>{const b=e.target.closest('.cand');if(!b)return;const k=+b.dataset.k;if(sel.has(k))sel.delete(k);else{if(sel.size>=9)return msg('Kilencnél több nem mehet.','bad');sel.add(k)}b.setAttribute('aria-pressed',sel.has(k));$('#cn').textContent=sel.size+' / 9 kiválasztva';msg('')};
   $('#go').onclick=()=>{if(sel.size!==9)return msg('Pontosan kilencen indulnak.','bad');const wrong=[...sel].filter(k=>!C[k][2]).length;
@@ -845,7 +845,7 @@ function council(){
 /* ---------- 6. Mória: Durin népe ---------- */
 function moria(){
   const N=['Thráin','Thorin','Frerin','Dís','Fíli','Kíli','Balin','Dwalin','Óin','Glóin','Gimli'];
-  const slot=(id,lab)=>`<div class="slot"><label for="${id}">${lab}</label><select class="sel" id="${id}"><option value="">–</option>${N.map(n=>`<option>${n}</option>`).join('')}</select></div>`;
+  const slot=(id,lab)=>`<div class="slot"><label for="${id}">${lab}</label><select class="sel" id="${id}"><option value="">–</option>${N.slice().sort((a,b)=>a.localeCompare(b,'hu')).map(n=>`<option>${n}</option>`).join('')}</select></div>`;
   const A={a:'Thráin',b:'Thorin',c:'Frerin',d:'Dís',e:'Fíli',f:'Kíli',g:'Balin',h:'Dwalin',i:'Óin',j:'Glóin',k:'Gimli'};
   frame('moria',V.moria,'Mória, a Mazarbul-terem','Balin sírjánál',`
   <p class="drop">A teremben egy fehér kőlap, rajta rúnák: itt nyugszik Balin, Fundin fia, Mória ura. Mellette egy szétszakadt, megperzselt könyv. Gimli térdre ereszkedik, és kéri, hogy írjátok be a lapra Durin népének nemzetségét, ahogy a töredékekből kiolvasható.</p>
@@ -879,7 +879,7 @@ function lorien(){
 
 /* ---------- az Anduinon ---------- */
 function anduin(){
-  const P=['Aragorn','Frodó','Samu','Boromir','Trufa','Pippin','Legolas','Gimli'];const A=[0,0,0,1,1,1,2,2];
+  const P=['Aragorn','Boromir','Frodó','Gimli','Legolas','Pippin','Samu','Trufa'];const A=[0,1,0,2,2,1,0,1];
   let at=P.map(()=>null),pick=null;
   frame('anduin',V.anduin,'Az Anduin, Lóriennél délebbre','Csónakok a Nagy Folyón',`
   <p class="drop">Celeborn három szürke tündecsónakot adott a Szövetségnek. A csomagok már a csónakok aljában, de még nincs eldöntve, ki melyikbe ül. Aragorn a parton áll, és sorolja:</p>
@@ -919,7 +919,7 @@ function finalP(){
 }
 function end(){
   setMood('end');bar();const raw=el(),tot=raw+pen()*60000;
-  $('#stage').innerHTML=`<article class="wrap page end">${V.final}<p class="pl">Amon Hen</p><h2>Elbereth!</h2>
+  $('#stage').innerHTML=`<article class="wrap page end"><figure class="scene scene-end" aria-hidden="true"><img src="kepek/vege.jpg" alt="" onerror="this.closest('figure').outerHTML=''"></figure><p class="pl">Amon Hen</p><h2>Elbereth!</h2>
   <p class="drop">A név visszhangzik a csúcson, és egy pillanatra minden elcsendesedik. Frodó leveszi a Gyűrűt. A Szem pillantása elsiklik fölötte. Most már tudja, mit kell tennie: egyedül indul Mordor felé. Lent a parton egy csónak elsodródik, és Samu, csuromvizesen, utánamászik. „Megígértem, Frodó úr.”</p>
   <p><em>Így ért véget a Szövetség, és így kezdődött minden, ami utána jött.</em></p>
   <div class="won"><p class="small" style="margin:0">Összesen</p><div class="big">${fmt(tot)}</div><p class="small" style="margin:0">${fmt(raw)} játékidő + ${pen()} perc büntetés</p></div>
@@ -1378,7 +1378,7 @@ function weatherHerbs(){
   frame('weather',V.weather,'Széltető, Amon Sûl romjai alatt, éjszaka','A gyógyfőzet',`
   <p class="drop">Öt Lovas jött fel a domboldalon, és egy hideg penge átdöfte Frodó vállát. Vándor tűzzel űzte el őket, de a seb nem gyógyul, a hideg terjed. Hat gyógyfüvet hoz fel a sötétből. „Mindegyik melegít vagy hűt valamennyit. A seb hidege hét fok: pontosan ennyi meleget kell adnia a főzetnek, se többet, se kevesebbet.”</p>
   <div class="note"><p>„Pontosan három fű kerülhet az üstbe, mindegyikből egy.”</p><p>„A királyfű négy fokkal melegít.”</p><p>„A cickafark feleannyit melegít, mint a királyfű.”</p><p>„A csalán eggyel kevesebbet ad, mint a királyfű.”</p><p>„A kamilla a leggyengébb melegítő: egyetlen fok.”</p><p>„Az üröm annyit melegít, mint a cickafark és a csalán együtt.”</p><p>„A fagyöngy nem melegít, hanem hűt, egy fokkal.”</p><p>„Az üröm és a csalán együtt méreg: soha ne kerüljenek egy üstbe.”</p></div>
-  <div class="cands" id="cd">${HERB.map(([k,n],i)=>`<button class="cand" data-i="${i}" aria-pressed="false"><b>${n}</b><small>egy marék</small></button>`).join('')}</div>
+  <div class="cands" id="cd">${[3,5,0,4,2,1].map(i=>[HERB[i][0],HERB[i][1],i]).map(([k,n,i])=>`<button class="cand" data-i="${i}" aria-pressed="false"><b>${n}</b><small>egy marék</small></button>`).join('')}</div>
   <div class="row"><button class="btn" id="go">Megfőzöm</button><span class="small" id="cn">0 / 3 az üstben</span></div>`,'weather');
   $('#cd').onclick=e=>{const b=e.target.closest('.cand');if(!b||window.__solved)return;const i=+b.dataset.i;if(sel.has(i))sel.delete(i);else{if(sel.size>=3)return msg('Az üstbe csak három fű fér.','bad');sel.add(i)}b.setAttribute('aria-pressed',sel.has(i));$('#cn').textContent=sel.size+' / 3 az üstben';msg('')};
   $('#go').onclick=()=>{if(sel.size!==3)return msg('Pontosan három füvet tegyetek az üstbe.','bad');const s=[...sel];
@@ -1438,7 +1438,7 @@ function lorienGifts(){
   frame('lorien',V.lorien,'Lothlórien, a búcsú napján','Galadriel ajándékai',`
   <p class="drop">A folyóparton a Hölgy búcsúajándékokat oszt. Nem mondja ki, kinek szánja őket: csak arra utal, amit az úton magatok is láttatok. Kié melyik?</p>
   <div class="note"><p>Ami Bree-ben és Völgyzugolyban kiderült, azt Frodó beírta a Vörös Könyv jegyzetei közé.</p></div>
-  <div class="match">${order.map(k=>`<div class="mrow" id="w${k}"><span>${G[k]}</span><select class="sel" data-k="${k}" aria-label="${G[k].replace(/<[^>]+>/g,'')}"><option value="">– kié? –</option>${W.map((w,j)=>`<option value="${j}">${w}</option>`).join('')}</select></div>`).join('')}</div>
+  <div class="match">${order.map(k=>`<div class="mrow" id="w${k}"><span>${G[k]}</span><select class="sel" data-k="${k}" aria-label="${G[k].replace(/<[^>]+>/g,'')}"><option value="">– kié? –</option>${W.map((w,j)=>[w,j]).sort((x,y)=>x[0].localeCompare(y[0],'hu')).map(([w,j])=>`<option value="${j}">${w}</option>`).join('')}</select></div>`).join('')}</div>
   <div class="row"><button class="btn" id="go">Beszállunk a csónakokba</button></div>`,'lorien');
   $('#go').onclick=()=>{let ok=0,e=0;G.forEach((g,k)=>{const v=document.querySelector(`select[data-k="${k}"]`).value;if(v==='')e++;const r=v!==''&&+v===k;$('#w'+k).className='mrow '+(v===''?'':r?'ok':'no');ok+=r});
     if(e)return msg('Még nem került minden ajándék gazdához.','bad');if(ok<7)return miss(`${ok} ajándék van jó kézben a hétből.`);
